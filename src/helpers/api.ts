@@ -106,4 +106,4 @@ class ApiClient {
   }
 }
 
-export const Api = new ApiClient();
+export const apiBase = new ApiClient();

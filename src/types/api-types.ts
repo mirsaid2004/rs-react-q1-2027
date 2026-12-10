@@ -10,13 +10,13 @@ export const ErrorEnum = {
 export type ErrorEnumType = keyof typeof ErrorEnum;
 
 export type ErrorResponse = {
-  error: true;
+  error: boolean;
   type: ErrorEnumType;
   reason: string;
 };
 
 export type RequestErrorResponse = {
-  error: true;
+  error: boolean;
   reason: string;
 };
 
