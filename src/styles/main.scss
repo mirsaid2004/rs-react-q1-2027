@@ -1,0 +1,17 @@
+@use 'base/variables';
+@use 'base/fonts';
+@import 'widgets/header';
+@import 'components/logo.scss';
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: variables.$surface-primary;
+  color: variables.$text-primary;
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
