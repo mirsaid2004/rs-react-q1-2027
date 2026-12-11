@@ -1,0 +1,30 @@
+@use '/src/styles/base/variables';
+
+.tabs-component {
+  border-radius: variables.$border-lg;
+  background-color: variables.$surface-secondary;
+  width: fit-content;
+  padding: 3px;
+  border: 1px solid lightgray;
+  display: flex;
+
+  &__tab {
+    cursor: pointer;
+    transition: ease-in-out 200ms;
+    white-space: nowrap;
+
+    &[data-active='false'] {
+      background-color: variables.$surface-secondary;
+      color: variables.$text-secondary;
+
+      &:hover {
+        background-color: lightgray;
+      }
+    }
+
+    &[data-active='true'] {
+      background-color: variables.$primary;
+      color: #fff;
+    }
+  }
+}

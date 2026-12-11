@@ -1,0 +1,42 @@
+@use '/src/styles/base/variables';
+
+.button-component {
+  border: none;
+
+  &:disabled {
+    background-color: lightgrey !important;
+    color: white !important;
+  }
+
+  &[data-type='primary'] {
+    background-color: variables.$primary;
+    color: white;
+
+    // transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+    // &:hover {
+    //   transform: translateY(-3px);
+    //   box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+    //   background-color: color-mix(in oklab, variables.$primary, white 20%);
+    // }
+  }
+  &[data-type='secondary'] {
+    background-color: variables.$surface-secondary;
+    color: variables.$text-secondary;
+  }
+
+  &[data-border-radius='lg'] {
+    border-radius: variables.$border-lg;
+  }
+  &[data-border-radius='full'] {
+    border-radius: variables.$border-full;
+  }
+
+  &[data-size='small'] {
+    padding: 4px 16px;
+  }
+  &[data-size='big'] {
+    padding: 8px 24px;
+    font-size: 16px;
+  }
+}

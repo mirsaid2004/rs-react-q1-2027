@@ -1,0 +1,30 @@
+@use '/src/styles/base/variables';
+
+.card-component {
+  border-radius: variables.$border-lg;
+  box-shadow: 0 8px 24px -4px rgba(24, 28, 27, 0.06);
+
+  /* NOTE: bg-colors dynamic dataset*/
+
+  &[data-bg-color='primary'] {
+    background-color: #fff;
+  }
+  &[data-bg-color='secondary'] {
+    background-color: variables.$surface-secondary;
+  }
+  &[data-bg-color='error'] {
+    background-color: variables.$surface-error;
+  }
+
+  /* NOTE: size dynamic padding dataset */
+
+  &[data-size='small'] {
+    padding: 4px;
+  }
+  &[data-size='medium'] {
+    padding: 16px;
+  }
+  &[data-size='big'] {
+    padding: 24px;
+  }
+}

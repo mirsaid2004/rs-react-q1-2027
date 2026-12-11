@@ -1,0 +1,39 @@
+@use '/src/styles/base/variables';
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &--symbol {
+    font-size: 30px;
+    color: #fff;
+    width: fit-content;
+    aspect-ratio: 1/1;
+    padding: 12px;
+    border-radius: variables.$border-full;
+    background-color: variables.$primary;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &--text {
+    display: flex;
+    flex-direction: column;
+
+    span:nth-child(1) {
+      line-height: normal;
+      font-family: variables.$font-grotesk;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    span:nth-child(2) {
+      line-height: 1.2;
+      font-family: variables.$font-mono;
+    }
+  }
+}
