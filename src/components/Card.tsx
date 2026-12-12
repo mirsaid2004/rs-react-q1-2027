@@ -8,10 +8,10 @@ type CardProps = {
 function Card({ bgColor = 'primary', size = 'medium', className, children, ...rest }: CardProps) {
   return (
     <div
-      {...rest}
       className={`card-component ${className}`}
       data-bg-color={bgColor}
       data-size={size}
+      {...rest}
     >
       {children}
     </div>

@@ -10,7 +10,7 @@ function Search({ icon, className, inputClassName, ...rest }: SearchProps) {
   return (
     <label aria-label="search" className={`search-component ${className}`}>
       {icon && icon}
-      <input {...rest} className={inputClassName} />
+      <input className={inputClassName} {...rest} />
     </label>
   );
 }

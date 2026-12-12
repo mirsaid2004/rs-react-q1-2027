@@ -3,3 +3,4 @@ export { default as Card } from './Card';
 export { default as Logo } from './Logo';
 export { default as Search } from './Search';
 export { default as Tabs } from './Tabs';
+export { default as Badge } from './Badge';

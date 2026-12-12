@@ -26,8 +26,6 @@
     "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"],
 
     /* Path Alias support*/
-    "ignoreDeprecations": "6.0",
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }

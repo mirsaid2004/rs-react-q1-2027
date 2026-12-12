@@ -11,7 +11,7 @@ const isActive = (val1: string, val2: string) => val1.toLowerCase() === val2.toL
 
 function Tabs({ list, value, onChange, className, ...rest }: TabsProps) {
   return (
-    <div {...rest} className={`tabs-component ${className}`}>
+    <div className={`tabs-component ${className}`} {...rest}>
       {list.map((tab) => (
         <Button
           key={tab.value}

@@ -264,3 +264,56 @@ export const CloseIcon = (props: SvgProps) => {
     </svg>
   );
 };
+
+export const BookmarksIcon = (props: SvgProps) => {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16" {...props}>
+      <path d="M0 0h16v16H0z" fill="none" />
+      <g fill="currentColor">
+        <path d="M2 4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v11.5a.5.5 0 0 1-.777.416L7 13.101l-4.223 2.815A.5.5 0 0 1 2 15.5zm2-1a1 1 0 0 0-1 1v10.566l3.723-2.482a.5.5 0 0 1 .554 0L11 14.566V4a1 1 0 0 0-1-1z" />
+        <path d="M4.268 1H12a1 1 0 0 1 1 1v11.768l.223.148A.5.5 0 0 0 14 13.5V2a2 2 0 0 0-2-2H6a2 2 0 0 0-1.732 1" />
+      </g>
+    </svg>
+  );
+};
+
+export const BookmarkAddIcon = (props: SvgProps) => {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 32 32" {...props}>
+      <path d="M0 0h32v32H0z" fill="none" />
+      <path
+        fill="currentColor"
+        d="M24 16v10.752l-7.096-3.59l-.904-.457l-.9.456L8 26.748V4h10V2H8a2 2 0 0 0-2 2v26l10-5.054L26 30V16Z"
+      />
+      <path fill="currentColor" d="M26 6V2h-2v4h-4v2h4v4h2V8h4V6z" />
+    </svg>
+  );
+};
+
+export const NoLocationIcon = (props: SvgProps) => {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16" {...props}>
+      <path d="M0 0h16v16H0z" fill="none" />
+      <path
+        fill="currentColor"
+        d="M1.146 1.146a.5.5 0 0 1 .708 0l13 13a.5.5 0 1 1-.707.707L11.493 12.2c-.81.949-1.67 1.77-2.334 2.358a1.74 1.74 0 0 1-2.318 0C5.097 13.016 2 9.874 2 7c0-1.22.365-2.355.991-3.302L1.146 1.854a.5.5 0 0 1 0-.708m2.569 3.276A5 5 0 0 0 3 7c0 1.108.614 2.395 1.57 3.683c.933 1.258 2.087 2.377 2.934 3.126c.29.256.702.256.992 0a23 23 0 0 0 2.288-2.318L8.487 9.194Q8.251 9.25 8 9.25a2.25 2.25 0 0 1-2.196-2.74zM8 1a6 6 0 0 1 6 6c0 1.195-.538 2.436-1.29 3.59l-.725-.726C12.615 8.856 13 7.874 13 7a5 5 0 0 0-7.93-4.052l-.715-.714A5.97 5.97 0 0 1 8 1m0 3.75a2.25 2.25 0 0 1 2.048 3.177l-.805-.805q.007-.06.007-.122a1.25 1.25 0 0 0-1.373-1.244l-.805-.805A2.2 2.2 0 0 1 8 4.75"
+      />
+    </svg>
+  );
+};
+
+export const NoCloudIcon = (props: SvgProps) => {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
+      <path d="M0 0h24v24H0z" fill="none" />
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        d="M19 19H6a5 5 0 0 1-.332-9.99a7 7 0 0 1 1.333-1.909M19 19L5 5m14 14l2 2M10 5.29A7.002 7.002 0 0 1 18.93 11H19a3.999 3.999 0 0 1 3.122 6.5"
+      />
+    </svg>
+  );
+};

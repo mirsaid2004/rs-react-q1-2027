@@ -18,12 +18,12 @@ function Button({
 }: ButtonProps) {
   return (
     <button
-      {...rest}
       data-type={type}
       data-size={size}
       data-border-radius={borderRadius}
       type={htmlType}
       className={`button-component ${className}`}
+      {...rest}
     >
       {children}
     </button>
