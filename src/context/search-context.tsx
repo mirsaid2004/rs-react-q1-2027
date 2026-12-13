@@ -1,8 +1,8 @@
-import type { Unit } from '@/types/api-types';
+import type { Units } from '@/types/global-types';
 import { createContext, useState } from 'react';
 
 type SearchContextValue = {
-  unit: Unit;
+  unit: Units;
   search: string;
   setValue: <TKey extends keyof Omit<SearchContextValue, 'setValue'>>(
     key: TKey,
@@ -15,7 +15,7 @@ export const SearchContext = createContext<SearchContextValue | null>(null);
 export default function SearchProvider({ children }: { children: React.ReactNode }) {
   const [searchValue, setSearchValue] = useState<Pick<SearchContextValue, 'unit' | 'search'>>({
     search: '',
-    unit: 'celsius',
+    unit: 'metric',
   });
 
   const setValue: SearchContextValue['setValue'] = (key, value) => {

@@ -1,106 +1,12 @@
 import { Badge, Button, Card } from '@/components';
+import { formatRelativeIntl, getWeekDay } from '@/helpers/date-helpers';
 import { BookmarkAddIcon } from '@/helpers/icons';
 import { getWeatherInfo } from '@/helpers/weather-info';
 import useSearchContext from '@/hooks/useSearchContext';
-import type { ForecastSuccessResponse, Unit } from '@/types/api-types';
-import type { SvgProps } from '@/types/global-types';
+import type { ForecastSuccessResponse } from '@/types/api-types';
+import type { SvgProps, Units } from '@/types/global-types';
 import { useEffect, useMemo, useState } from 'react';
 
-export function formatRelativeIntl(
-  targetMs: number,
-  nowMs: number = Date.now(),
-  locale?: string,
-): string {
-  const diffSec = Math.round((targetMs - nowMs) / 1000);
-  if (Math.abs(diffSec) < 30) return 'just now';
-
-  const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto', style: 'narrow' });
-
-  const minute = 60;
-  const hour = minute * 60;
-  const day = hour * 24;
-  const week = day * 7;
-  const month = day * 30;
-  const year = day * 365;
-
-  if (Math.abs(diffSec) < hour) {
-    return rtf.format(Math.trunc(diffSec / minute), 'minute');
-  }
-  if (Math.abs(diffSec) < day) {
-    return rtf.format(Math.trunc(diffSec / hour), 'hour');
-  }
-  if (Math.abs(diffSec) < week) {
-    return rtf.format(Math.trunc(diffSec / day), 'day');
-  }
-  if (Math.abs(diffSec) < month) {
-    return rtf.format(Math.trunc(diffSec / week), 'week');
-  }
-  if (Math.abs(diffSec) < year) {
-    return rtf.format(Math.trunc(diffSec / month), 'month');
-  }
-
-  return rtf.format(Math.trunc(diffSec / year), 'year');
-}
-
-function getWeekDay(date: string) {
-  const listWeekNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
-  let checkDate = new Date();
-  const givenDay = new Date(date).getDay();
-  let today = checkDate.getDay();
-  const isToday = givenDay === today;
-
-  checkDate.setDate(checkDate.getDate() + 1);
-  today = checkDate.getDay();
-
-  const isTomorrow = givenDay === today;
-
-  return isToday ? 'Today' : isTomorrow ? 'Tomorrow' : listWeekNames[givenDay];
-}
-
-// {
-//     "data": {
-//         "latitude": 41.300526,
-//         "longitude": 69.21091,
-//         "generationtime_ms": 0.1590251922607422,
-//         "utc_offset_seconds": 18000,
-//         "timezone": "Asia/Tashkent",
-//         "timezone_abbreviation": "GMT+5",
-//         "elevation": 426,
-//         "daily_units": {
-//             "time": "iso8601",
-//             "temperature_2m_max": "°C",
-//             "temperature_2m_min": "°C",
-//             "weather_code": "wmo code"
-//         },
-//         "daily": {
-//             "time": [
-//                 "2026-12-13",
-//                 "2026-12-14",
-//                 "2026-12-15",
-//                 "2026-12-16"
-//             ],
-//             "temperature_2m_max": [
-//                 3.7,
-//                 5.3,
-//                 3.9,
-//                 0.8
-//             ],
-//             "temperature_2m_min": [
-//                 -3.9,
-//                 -4.2,
-//                 -4,
-//                 -5.4
-//             ],
-//             "weather_code": [
-//                 85,
-//                 0,
-//                 2,
-//                 0
-//             ]
-//         }
-//     }
-// }
 type WeatherSuccessProps = {
   data: ForecastSuccessResponse;
 };
@@ -125,14 +31,14 @@ type WeatherBuildResponse = {
   relativeDate: number;
   days: WeatherDaysList;
 };
-const buildWeatherResponse = (data: ForecastSuccessResponse, unit: Unit): WeatherBuildResponse => {
+const buildWeatherResponse = (data: ForecastSuccessResponse, unit: Units): WeatherBuildResponse => {
   return {
     lat: data.latitude,
     long: data.longitude,
     name: data.name,
     country_code: data.country_code,
     unitObj:
-      unit === 'celsius' ? { symbol: '°C', name: 'Metric' } : { symbol: '°F', name: 'Imperial' },
+      unit === 'metric' ? { symbol: '°C', name: 'Metric' } : { symbol: '°F', name: 'Imperial' },
     relativeDate: Date.now(),
     days: Array.from({ length: data.daily.time.length }).reduce(
       (acc: WeatherDaysList, _, index) => {
@@ -218,7 +124,9 @@ const WeatherSuccessStatistic = ({
       const lastUpdate = formatRelativeIntl(relativeDate, Date.now());
       setLastUpdated(lastUpdate);
     };
+
     document.addEventListener('visibilitychange', focusAction);
+
     return () => {
       document.removeEventListener('visibilitychange', focusAction);
     };

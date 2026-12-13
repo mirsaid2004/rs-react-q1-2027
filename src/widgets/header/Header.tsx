@@ -2,12 +2,12 @@ import { Button, Card, Search, Tabs } from '@/components';
 import Logo from '@/components/Logo';
 import { SearchIcon } from '@/helpers/icons';
 import useSearchContext from '@/hooks/useSearchContext';
-import type { Unit } from '@/types/api-types';
+import type { Units } from '@/types/global-types';
 import { useLayoutEffect, useState } from 'react';
 
 const TABS_LIST = [
-  { title: 'Metric (°C)', value: 'celsius' },
-  { title: 'Imperial (°F)', value: 'fahrenheit' },
+  { title: 'Metric (°C)', value: 'metric' },
+  { title: 'Imperial (°F)', value: 'imperial' },
 ];
 function Header() {
   return (
@@ -66,7 +66,7 @@ const HeaderTabs = () => {
     <Tabs
       value={unit}
       onChange={(e) => {
-        setValue('unit', e.currentTarget.dataset['value'] as Unit);
+        setValue('unit', e.currentTarget.dataset['value'] as Units);
       }}
       list={TABS_LIST}
     />
