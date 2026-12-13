@@ -17,6 +17,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import './styles/main.scss';
 import { ErrorBoundary, FallbackComponent } from './components';
+import SearchProvider from './context/search-context.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -26,7 +27,9 @@ if (!rootElement) {
 createRoot(rootElement).render(
   <StrictMode>
     <ErrorBoundary fallback={FallbackComponent}>
-      <App />
+      <SearchProvider>
+        <App />
+      </SearchProvider>
     </ErrorBoundary>
   </StrictMode>,
 );

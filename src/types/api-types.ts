@@ -10,9 +10,17 @@ export const ErrorEnum = {
 
 export type ErrorEnumType = keyof typeof ErrorEnum;
 
-export type ErrorResponse = {
+export type ErrorResponse = ErrorNotFoundResponse | ErrorResponseBasic;
+
+export type ErrorNotFoundResponse = {
   error: boolean;
-  type: ErrorEnumType;
+  type: Extract<ErrorEnumType, 'NOT_FOUND'>;
+  reason: string;
+};
+
+export type ErrorResponseBasic = {
+  error: boolean;
+  type: Exclude<ErrorEnumType, 'NOT_FOUND'>;
   reason: string;
 };
 
@@ -84,6 +92,8 @@ export type ForecastSuccessResponse = {
   timezone: string;
   timezone_abbreviation: string;
   elevation: number;
+  name: string;
+  country_code: string;
   daily_units: {
     time: string;
     weather_code: string;

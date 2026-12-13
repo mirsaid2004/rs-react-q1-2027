@@ -12,29 +12,29 @@ import {
 
 export function getWeatherInfo(code: number): IWeatherInfo {
   if (code === 0) {
-    return { label: 'Clear Sky', Icon: SunIcon };
+    return { condition: 'Clear Sky', Icon: SunIcon };
   }
   if (code === 1 || code === 2) {
-    return { label: 'Partly Cloudy', Icon: CloudSunIcon };
+    return { condition: 'Partly Cloudy', Icon: CloudSunIcon };
   }
   if (code === 3) {
-    return { label: 'Overcast', Icon: CloudIcon };
+    return { condition: 'Overcast', Icon: CloudIcon };
   }
   if (code === 45 || code === 48) {
-    return { label: 'Foggy', Icon: CloudFogIcon };
+    return { condition: 'Foggy', Icon: CloudFogIcon };
   }
   if ((code >= 51 && code <= 55) || (code >= 80 && code <= 82)) {
-    return { label: 'Light Rain / Showers', Icon: CloudSunRainIcon };
+    return { condition: 'Light Rain / Showers', Icon: CloudSunRainIcon };
   }
   if (code >= 56 && code <= 67) {
-    return { label: 'Rain', Icon: RainIcon };
+    return { condition: 'Rain', Icon: RainIcon };
   }
   if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
-    return { label: 'Snow', Icon: CloudSnowIcon };
+    return { condition: 'Snow', Icon: CloudSnowIcon };
   }
   if (code >= 95) {
-    return { label: 'Thunderstorm', Icon: CloudLightningIcon };
+    return { condition: 'Thunderstorm', Icon: CloudLightningIcon };
   }
 
-  return { label: 'Cloudy', Icon: CloudIcon };
+  return { condition: 'Cloudy', Icon: CloudIcon };
 }

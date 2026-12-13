@@ -84,7 +84,7 @@ class ApiClient {
         signal,
       });
 
-      if ('result' in response) {
+      if ('results' in response) {
         return response;
       }
 

@@ -9,30 +9,204 @@
   }
 
   &__content {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+    &--success,
+    &--loading {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
 
-    &__header {
-      &--namings {
+      &__header {
+        &--namings {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+
+          &__group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            &__city-name {
+              margin: 0;
+              font-size: 30px;
+              font-family: variables.$font-grotesk;
+            }
+          }
+
+          &__save-location {
+            cursor: pointer;
+            transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+            &:enabled:hover {
+              transform: translateY(-3px);
+              box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+              background-color: color-mix(in oklab, variables.$primary, white 20%) !important;
+            }
+          }
+        }
+
+        &--location {
+          font-family: variables.$font-mono;
+          font-size: 14px;
+        }
+      }
+
+      &__todays-statistic {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+        gap: 15px;
+        border-block: 1px solid lightgrey;
+        padding-block: 20px;
 
-        &__group {
+        &--icon {
+          color: variables.$text-brown;
+          font-size: 45px;
+          padding: 10px !important;
+          width: fit-content;
+          aspect-ratio: 1/1;
+          overflow: hidden;
+        }
+
+        &__main {
+          flex: 1;
+          &--temp {
+            margin: 0;
+            font-size: 65px;
+            font-family: variables.$font-grotesk;
+            font-weight: 500;
+            line-height: 1;
+          }
+          &--wording {
+            color: variables.$text-secondary;
+            font-weight: 500;
+          }
+        }
+
+        &__secondary {
+          &__last-update {
+            width: fit-content;
+            margin-left: auto;
+            position: relative;
+            color: variables.$text-secondary;
+            font-size: 14px;
+
+            &::before {
+              content: '';
+              position: absolute;
+              display: block;
+              top: 4px;
+              left: -15px;
+
+              height: 10px;
+              width: 10px;
+              border-radius: 9999px;
+              aspect-ratio: 1/1;
+              background-color: green;
+            }
+          }
+
+          &__max-min-temp {
+            font-family: variables.$font-mono;
+            color: variables.$text-secondary;
+            font-size: 14px;
+          }
+        }
+      }
+
+      &__forecast {
+        &__title {
+          font-size: 14px;
+          color: variables.$text-secondary;
+        }
+
+        &__list {
+          margin-top: 10px;
           display: flex;
           align-items: center;
           gap: 10px;
 
-          &__city-name {
-            margin: 0;
-            font-size: 30px;
-            font-family: variables.$font-grotesk;
+          &__day {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            &--name {
+              font-size: 14px;
+              color: variables.$text-secondary;
+            }
+            &__temp {
+              display: inline-flex;
+              gap: 10px;
+
+              &--icon {
+                font-size: 25px;
+                color: variables.$text-brown;
+              }
+              &--value {
+                font-size: 18px;
+                font-family: variables.$font-grotesk;
+                font-weight: 500;
+              }
+            }
+            &--condition {
+              color: variables.$text-secondary;
+            }
           }
         }
+      }
+    }
 
-        &__save-location {
+    &--error,
+    &--empty,
+    &--not-found {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+
+      &__badge {
+        &--icon {
+          padding: 20px;
+          font-size: 35px;
+
+          border-radius: variables.$border-full;
+        }
+
+        &--name {
+          padding: 8px 10px;
+          font-weight: 500;
+          font-size: 15px;
+        }
+      }
+
+      h3 {
+        font-size: 30px;
+        font-family: variables.$font-grotesk;
+        margin: 0;
+      }
+
+      p {
+        color: variables.$text-secondary;
+        margin: 0;
+        max-width: 600px;
+        text-align: center;
+      }
+
+      &__action {
+        margin: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        &--primary {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 10px 20px !important;
+          font-size: 18px !important;
           cursor: pointer;
           transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
 
@@ -42,113 +216,15 @@
             background-color: color-mix(in oklab, variables.$primary, white 20%) !important;
           }
         }
-      }
 
-      &--location {
-        font-family: variables.$font-mono;
-        font-size: 14px;
-      }
-    }
+        &--secondary {
+          cursor: pointer;
+          transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
 
-    &__todays-statistic {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      border-block: 1px solid lightgrey;
-      padding-block: 20px;
-
-      &--icon {
-        color: variables.$text-brown;
-        font-size: 45px;
-        padding: 10px !important;
-        width: fit-content;
-        aspect-ratio: 1/1;
-        overflow: hidden;
-      }
-
-      &__main {
-        flex: 1;
-        &--temp {
-          margin: 0;
-          font-size: 65px;
-          font-family: variables.$font-grotesk;
-          font-weight: 500;
-          line-height: 1;
-        }
-        &--wording {
-          color: variables.$text-secondary;
-          font-weight: 500;
-        }
-      }
-
-      &__secondary {
-        &__last-update {
-          text-align: right;
-          position: relative;
-          color: variables.$text-secondary;
-          font-size: 14px;
-
-          &::before {
-            content: '';
-            position: absolute;
-            display: block;
-            top: 5px;
-            left: 10px;
-
-            height: 10px;
-            width: 10px;
-            border-radius: 9999px;
-            aspect-ratio: 1/1;
-            background-color: green;
-          }
-        }
-
-        &__max-min-temp {
-          font-family: variables.$font-mono;
-          color: variables.$text-secondary;
-          font-size: 14px;
-        }
-      }
-    }
-
-    &__forecast {
-      &__title {
-        font-size: 14px;
-        color: variables.$text-secondary;
-      }
-
-      &__list {
-        margin-top: 10px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-
-        &__day {
-          flex: 1;
-          display: flex;
-          flex-direction: column;
-          gap: 5px;
-
-          &--name {
-            font-size: 14px;
-            color: variables.$text-secondary;
-          }
-          &__temp {
-            display: inline-flex;
-            gap: 10px;
-
-            &--icon {
-              font-size: 25px;
-              color: variables.$text-brown;
-            }
-            &--value {
-              font-size: 18px;
-              font-family: variables.$font-grotesk;
-              font-weight: 500;
-            }
-          }
-          &--condition {
-            color: variables.$text-secondary;
+          &:enabled:hover {
+            transform: translateY(-3px);
+            box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+            background-color: color-mix(in oklab, variables.$secondary, white 20%) !important;
           }
         }
       }
