@@ -80,8 +80,17 @@ class ApiClient {
     attachSearchParams(searchParams, params);
 
     try {
-      return await safeFetch<GeocodingResponse>(`${this.GEOCODING_API}?${searchParams}`, {
+      const response = await safeFetch<GeocodingResponse>(`${this.GEOCODING_API}?${searchParams}`, {
         signal,
+      });
+
+      if ('result' in response) {
+        return response;
+      }
+
+      throw new FetchError({
+        type: ErrorEnum.NOT_FOUND,
+        message: 'No matching location found',
       });
     } catch (err) {
       const error = err as FetchError;

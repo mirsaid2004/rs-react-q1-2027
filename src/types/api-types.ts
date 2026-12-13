@@ -5,6 +5,7 @@ export const ErrorEnum = {
   ABORT_ERROR: 'ABORT_ERROR',
   TIMEOUT_ERROR: 'TIMEOUT_ERROR',
   UNKNOWN_ERROR: 'UNKNOWN_ERROR',
+  NOT_FOUND: 'NOT_FOUND',
 } as const;
 
 export type ErrorEnumType = keyof typeof ErrorEnum;
@@ -63,10 +64,12 @@ export type HourlyParameterDefinitions =
   | 'temperature_2m_max'
   | 'temperature_2m_min';
 
+export type Unit = 'celsius' | 'fahrenheit';
+
 export type ForecastParams = {
   latitude: number;
   longitude: number;
-  temperature_unit?: 'celsius' | 'fahrenheit';
+  temperature_unit?: Unit;
   daily?: HourlyParameterDefinitions[];
   forecast_days?: number;
   timeformat?: string;

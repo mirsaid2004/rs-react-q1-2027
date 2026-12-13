@@ -56,3 +56,43 @@
 - **Decision & justification:** Full page reload via the `window` method, chosen by the student. Declined by student — chose this option but gave no reason yet. Justification still owed.
 - **Concepts explained:** Why the fallback stays visible (`isError` is never reset); `Button` spreads `...rest`, so an `onClick` reaches the real `<button>`.
 - **TODO:** Student to add the handler and try it with the test-trigger button. Student to say where saved locations are stored, since the fallback text says they are preserved. Decide how to test the click (jsdom does not implement a real reload, so the method has to be replaced in the test). Boundary placement and what is logged vs shown are still open.
+
+## 2026-12-13 — Error Boundary: "Try Again" wired up
+
+- **Did:** The "Try Again" button in `FallbackComponent` now has an `onClick` that calls `location.reload()`. Follows the 2026-12-12 decision (full page reload).
+- **Options considered:** See the 2026-12-12 entry.
+- **Decision & justification:** Full page reload, as chosen on 2026-12-12. Declined by student — justification still owed.
+- **Concepts explained:** `Button` spreads `...rest`, so the handler reaches the real `<button>`.
+- **TODO:** Student to say where saved locations are stored (the fallback text says they are preserved). Test for the click needs a replaced `location.reload`. Boundary placement (`main.tsx` wraps the whole app) and what is logged vs shown are still open. `getDerivedStateFromError` and `componentDidCatch` both set state; student to decide whether both are needed.
+
+## 2026-12-13 — Search state shared through context (`search-context.tsx`)
+
+- **Did:** Created `SearchContext` and `SearchProvider` holding `search` and `unit`, plus a `setValue(key, value)` setter. The setter is typed by indexing into the context type (`SearchContextValue['setValue']`) instead of repeating the signature. `unit` uses a shared `Unit` type; student's first attempt with `Required<...['temperature_unit']>` kept `undefined` because `Required` works on object properties, not on a union.
+- **Options considered:** Context vs passing props / lifting state; one generic `setValue` vs separate `setUnit` and `setSearch`. Criteria: how far down the tree the values travel, re-renders of consumers when either value changes, how a test wraps what it renders, where the provider sits relative to the `ErrorBoundary`. Reading: React docs on context, `docs/hooks.md` (Basic Hooks, `useContext`).
+- **Decision & justification:** Context with a single generic `setValue`, chosen by the student. Justification not yet given — owed. Whether `useState` or `useReducer` fits the shared state was not discussed for this context.
+- **Concepts explained:** Create / provide / consume; React 19 renders the context directly (`<SearchContext value=...>`); indexed access types; why `Required` did not remove `undefined` and what `NonNullable` / `Exclude` do instead.
+- **TODO:** Student to give the reason for context over props. A consumer hook (`useSearchContext`) exists and should be checked for the "missing provider" case. The `value` object is rebuilt on every render of the provider; student to consider what that costs. The saved-locations collection decision (`useState` vs `useReducer`) is still open.
+
+## 2026-12-13 — Forecast fetching hook (`useFetchForecast.ts`)
+
+- **Did:** A custom hook reads `search` and `unit` from the context and, in a `useEffect`, calls geocoding and then the forecast with an `AbortController` per request, aborting both in the cleanup. It returns `{ fetching, data }`.
+- **Options considered:** Effect-based fetching with abort and stale-response handling vs other patterns. Criteria: cleanup, no state updates after unmount, no duplicate requests, how aborted results are treated. Reading: `docs/hooks.md` (Basic Hooks, `useEffect`, Custom Hooks).
+- **Decision & justification:** Custom hook with effect and abort, written by the student. Justification for the hook boundary and for how an aborted request is treated: not yet stated — owed.
+- **Concepts explained:** One controller per effect run, aborted in the cleanup.
+- **TODO:** Student to review these in their own code and decide: on the geocoding error path the function returns before `setFetching(false)`, so what does the loading state do then? What happens to `data` when a request is aborted (`ABORT_ERROR` is stored as an error)? In `Weather.tsx`, `isError` is checked before `isNotFound`, so which branch can `NOT_FOUND` reach? Debug leftovers to remove: `console.log` calls, `sleep(1000)`, and the extra `<WeatherSuccess />` / `<WeatherLoading />` rendered after the conditional. Tests for the hook are not written.
+
+## 2026-12-13 — Narrowing the `NOT_FOUND` error in `Weather.tsx`
+
+- **Did:** The student's first `isNotFound` used a conditional type after `data is`, which does not describe a type to narrow to and whose body was looser than its claim (`'error' in data` is true for every error). Replaced by a boolean helper: `isError(data) && data.type === ErrorEnum.NOT_FOUND`.
+- **Options considered:** Type predicate for the narrower error shape; checking `data.type` after `isError`; a discriminated union with one member per error type. Criteria: whether the UI branches differently for `NOT_FOUND`, how much typing is needed, safety when an error type is added. Reading: TypeScript Handbook (Narrowing, Utility Types).
+- **Decision & justification:** Student chose a different check than the type predicate. Their reason has not been stated — owed.
+- **Concepts explained:** A type predicate is a promise TypeScript does not verify; a conditional type evaluates to a type, it is not a predicate target; `Extract` and distributive conditional types.
+- **TODO:** Student to say which approach they chose and why. The helper currently returns `boolean`, so it does not narrow; student to decide whether that matters at the call site.
+
+## 2026-12-13 — Testing strategy (not yet decided)
+
+- **Did:** `git push` is blocked by `pnpm test`: `src/App.test.tsx` looks for a heading "Weather Dashboard" that the real UI no longer renders. It is the only test in the repo.
+- **Options considered:** Update the assertion, replace it with a test of real behaviour, or push with `--no-verify`. Criteria: what deserves a test (update logic, hooks, loading/error UI, boundary fallback), asserting user-visible behaviour with RTL and `userEvent`, mocking the network so no real requests run. Reading: `docs/README.md` (Vitest and RTL links).
+- **Decision & justification:** Unresolved (not student's call) — not yet reached; the student has not chosen an option.
+- **Concepts explained:** Why the starter test broke; jsdom cannot do a real `location.reload`, so the test has to replace it.
+- **TODO:** Student to fix or replace the failing test before pushing, decide how `fetch` and the API client are faked, and cover the coverage bar from `docs/TASK.md` (statements >= 80).
