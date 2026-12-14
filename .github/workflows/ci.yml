@@ -10,8 +10,9 @@ jobs:
   check:
     runs-on: ubuntu-latest
     environment: ci
-    env: VITE_API_GEOCODING=${{vars.VITE_API_GEOCODING}}
-      VITE_API_FORECAST=${{vars.VITE_API_FORECAST}}
+    env:
+      VITE_API_GEOCODING: ${{ vars.VITE_API_GEOCODING }}
+      VITE_API_FORECAST: ${{ vars.VITE_API_FORECAST }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
