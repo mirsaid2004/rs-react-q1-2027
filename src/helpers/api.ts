@@ -94,7 +94,6 @@ class ApiClient {
       });
     } catch (err) {
       const error = err as FetchError;
-      console.log({ error });
       return { error: true, type: error.type, reason: error.message };
     }
   }

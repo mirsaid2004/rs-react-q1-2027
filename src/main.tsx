@@ -18,6 +18,7 @@ import { App } from './App.tsx';
 import './styles/main.scss';
 import { ErrorBoundary, FallbackComponent } from './components';
 import SearchProvider from './context/search-context.tsx';
+import { SavedLocationsProvider } from './context/saved-locations-context.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -28,7 +29,9 @@ createRoot(rootElement).render(
   <StrictMode>
     <ErrorBoundary fallback={FallbackComponent}>
       <SearchProvider>
-        <App />
+        <SavedLocationsProvider>
+          <App />
+        </SavedLocationsProvider>
       </SearchProvider>
     </ErrorBoundary>
   </StrictMode>,

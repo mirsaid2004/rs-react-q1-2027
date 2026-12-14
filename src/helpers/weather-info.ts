@@ -1,4 +1,4 @@
-import type { IWeatherInfo } from '@/types/global-types';
+import type { IWeatherInfo, Units } from '@/types/global-types';
 import {
   CloudIcon,
   CloudFogIcon,
@@ -38,3 +38,8 @@ export function getWeatherInfo(code: number): IWeatherInfo {
 
   return { condition: 'Cloudy', Icon: CloudIcon };
 }
+
+export const UnitToValue: Record<Units, string> = {
+  imperial: 'fahrenheit',
+  metric: 'celsius',
+};

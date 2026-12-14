@@ -1,7 +1,10 @@
 import { Badge, Button, Card } from '@/components';
+import { SAVED_LOCATIONS_ACTIONS } from '@/context/saved-locations-context';
 import { formatRelativeIntl, getWeekDay } from '@/helpers/date-helpers';
 import { BookmarkAddIcon } from '@/helpers/icons';
+import { getAvgTemp } from '@/helpers/utils';
 import { getWeatherInfo } from '@/helpers/weather-info';
+import useSavedLocationsContext from '@/hooks/useSavedLocationsContext';
 import useSearchContext from '@/hooks/useSearchContext';
 import type { ForecastSuccessResponse } from '@/types/api-types';
 import type { SvgProps, Units } from '@/types/global-types';
@@ -14,6 +17,7 @@ type WeatherSuccessProps = {
 type WeatherDaysList = {
   day: string;
   condition: string;
+  weatherCode: number;
   minTemp: number;
   maxTemp: number;
   Icon: React.ComponentType<SvgProps>;
@@ -48,7 +52,14 @@ const buildWeatherResponse = (data: ForecastSuccessResponse, unit: Units): Weath
         const day = getWeekDay(date);
         const { Icon, condition } = getWeatherInfo(data.daily.weather_code[index]);
 
-        acc.push({ day, condition, minTemp, maxTemp, Icon });
+        acc.push({
+          day,
+          weatherCode: data.daily.weather_code[index],
+          condition,
+          minTemp,
+          maxTemp,
+          Icon,
+        });
         return acc;
       },
       [],
@@ -64,12 +75,14 @@ function WeatherSuccess({ data }: WeatherSuccessProps) {
   }, [data, unit]);
 
   return (
-    <Card className="weather__content weather__content--success--success" size="big">
+    <Card className="weather__content weather__content--success" size="big">
       <WeatherSuccessHeader
         lat={lat}
         long={long}
+        relativeDate={relativeDate}
         unitObj={unitObj}
         name={name}
+        day={days[0]}
         country_code={country_code}
       />
       <WeatherSuccessStatistic day={days[0]} unitObj={unitObj} relativeDate={relativeDate} />
@@ -78,13 +91,38 @@ function WeatherSuccess({ data }: WeatherSuccessProps) {
   );
 }
 
+// oxlint-disable-next-line max-lines-per-function
 const WeatherSuccessHeader = ({
   lat,
   long,
   unitObj,
+  relativeDate,
+  day,
   name,
   country_code,
-}: Omit<WeatherBuildResponse, 'days' | 'relativeDate'>) => {
+}: Omit<WeatherBuildResponse, 'days'> & { day: WeatherDaysList[number] }) => {
+  const { unit } = useSearchContext();
+  const { isAlreadyExist, dispatch } = useSavedLocationsContext();
+  const fullName = `${name}, ${country_code}`;
+  const exists = isAlreadyExist(fullName);
+
+  const addLocation = () => {
+    dispatch({
+      type: SAVED_LOCATIONS_ACTIONS.ADD,
+      value: {
+        latitude: lat,
+        longitude: long,
+        units: unit,
+        name: fullName,
+        weather: {
+          temp: getAvgTemp(day.maxTemp, day.minTemp),
+          code: day.weatherCode,
+          fetchedAt: relativeDate,
+        },
+      },
+    });
+  };
+
   return (
     <div className="weather__content--success__header">
       <div className="weather__content--success__header--namings">
@@ -98,8 +136,10 @@ const WeatherSuccessHeader = ({
           type="primary"
           size="big"
           className="weather__content--success__header--namings__save-location"
+          onClick={addLocation}
+          disabled={exists}
         >
-          <BookmarkAddIcon /> Save location
+          <BookmarkAddIcon /> {exists ? 'Location already saved' : 'Save location'}
         </Button>
       </div>
       <span className="weather__content--success__header--location">
@@ -116,7 +156,7 @@ const WeatherSuccessStatistic = ({
   relativeDate,
 }: Pick<WeatherBuildResponse, 'relativeDate' | 'unitObj'> & { day: WeatherDaysList[number] }) => {
   const [lastUpdated, setLastUpdated] = useState('');
-  const avgTemp = Math.floor(Math.round((day.maxTemp + day.minTemp) / 2));
+  const avgTemp = getAvgTemp(day.maxTemp, day.minTemp);
 
   useEffect(() => {
     const focusAction = () => {
@@ -152,7 +192,7 @@ const WeatherSuccessStatistic = ({
       </div>
       <div className="weather__content--success__todays-statistic__secondary">
         <div className="weather__content--success__todays-statistic__secondary__last-update">
-          Updated {lastUpdated}
+          Updated {lastUpdated || 'just now'}
         </div>
         <div className="weather__content--success__todays-statistic__secondary__max-min-temp">
           H {day.maxTemp}

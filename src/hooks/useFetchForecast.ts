@@ -4,6 +4,7 @@ import useSearchContext from './useSearchContext';
 import { apiBase } from '@/helpers/api';
 import type { ForecastResponse } from '@/types/api-types';
 import { sleep } from '@/helpers/utils';
+import { UnitToValue } from '@/helpers/weather-info';
 
 function useFetchForecast() {
   const { search, unit, setValue: setSearchValue } = useSearchContext();
@@ -35,7 +36,7 @@ function useFetchForecast() {
         {
           latitude,
           longitude,
-          temperature_unit: unit,
+          temperature_unit: UnitToValue[unit],
           forecast_days: 3,
           daily: ['temperature_2m_max', 'temperature_2m_min', 'weather_code'],
           timezone,

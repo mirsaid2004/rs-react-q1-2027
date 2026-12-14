@@ -1,5 +1,3 @@
-import type { Units } from './global-types';
-
 // NOTE: ENUM is not configurable in the setup erasableSyntaxOnly is on. Therefore ErrorEnum is used as const
 export const ErrorEnum = {
   HTTP_ERROR: 'HTTP_ERROR',
@@ -77,7 +75,7 @@ export type HourlyParameterDefinitions =
 export type ForecastParams = {
   latitude: number;
   longitude: number;
-  temperature_unit?: Units;
+  temperature_unit?: string;
   daily?: HourlyParameterDefinitions[];
   forecast_days?: number;
   timeformat?: string;

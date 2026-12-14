@@ -14,3 +14,6 @@ export const attachSearchParams = (
     searchParams.append(key, String(value));
   }
 };
+export const getAvgTemp = (max: number, min: number) => {
+  return Math.round((max + min) / 2);
+};
