@@ -1,7 +1,7 @@
 import type { Units } from '@/types/global-types';
 import { createContext, useState } from 'react';
 
-type SearchContextValue = {
+export type SearchContextValue = {
   unit: Units;
   search: string;
   setValue: <TKey extends keyof Omit<SearchContextValue, 'setValue'>>(
