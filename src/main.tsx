@@ -16,7 +16,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
 import './styles/main.scss';
-import { ErrorBoundary, FallbackComponent } from './components';
+import ErrorBoundary, { FallbackComponent } from './widgets/error-boundary';
 import SearchProvider from './context/search-context.tsx';
 import { SavedLocationsProvider } from './context/saved-locations-context.tsx';
 
