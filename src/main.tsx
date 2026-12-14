@@ -15,14 +15,34 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import './styles/main.scss';
+import ErrorBoundary, { FallbackComponent } from './widgets/error-boundary';
+import SearchProvider from './context/search-context.tsx';
+import { SavedLocationsProvider } from './context/saved-locations-context.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
   throw new Error('Root element #root was not found in index.html');
 }
 
+async function enableMocking() {
+  if (import.meta.env.VITE_MSW_ENABLED !== 'true') {
+    return;
+  }
+
+  const { worker } = await import('./mocks/browser');
+  return worker.start();
+}
+
+await enableMocking();
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary fallback={FallbackComponent}>
+      <SearchProvider>
+        <SavedLocationsProvider>
+          <App />
+        </SavedLocationsProvider>
+      </SearchProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );
