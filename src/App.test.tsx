@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { App } from './App';
-import { ErrorBoundary, FallbackComponent } from './components';
+import ErrorBoundary, { FallbackComponent } from './widgets/error-boundary';
 import SearchProvider from './context/search-context';
 
 // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
