@@ -25,6 +25,16 @@ if (!rootElement) {
   throw new Error('Root element #root was not found in index.html');
 }
 
+async function enableMocking() {
+  if (import.meta.env.VITE_MSW_ENABLED !== 'true') {
+    return;
+  }
+
+  const { worker } = await import('./mocks/browser');
+  return worker.start();
+}
+
+await enableMocking();
 createRoot(rootElement).render(
   <StrictMode>
     <ErrorBoundary fallback={FallbackComponent}>
