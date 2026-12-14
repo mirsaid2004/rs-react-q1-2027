@@ -44,7 +44,10 @@ const safeFetch = async <TResponse>(url: string, options: RequestInit): Promise<
       throw new FetchError({
         type: ErrorEnum.HTTP_ERROR,
         status: response?.status,
-        message: isObject(errorData) ? errorData.reason : response?.statusText || 'Network Error',
+        message:
+          isObject(errorData) && errorData.reason
+            ? errorData.reason
+            : response?.statusText || 'Network Error',
       });
     }
 
