@@ -3,19 +3,22 @@ import { App } from './App';
 import Characters from './pages/characters';
 import About from './pages/about';
 import Detail from './pages/detail';
+import { paths } from './helper/route-paths';
+import ErrorBoundary from './components/ErrorBoundary';
 
 const routes: RouteObject[] = [
   {
-    path: '/',
+    path: paths.main,
     Component: App,
     children: [
       {
-        path: '/characters',
+        path: paths.characters,
         Component: Characters,
-        children: [{ path: ':id', Component: Detail }],
+        children: [{ path: paths.characterDetail, Component: Detail }],
       },
-      { path: '/about', Component: About },
+      { path: paths.about, Component: About },
     ],
+    errorElement: <ErrorBoundary />,
   },
 ];
 

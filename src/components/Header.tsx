@@ -1,3 +1,4 @@
+import { paths } from '@/helper/route-paths';
 import Logo from './Logo';
 import NavTabs from './NavTabs';
 
@@ -9,8 +10,8 @@ function Header() {
         <div className="header__content__filter-part">
           <NavTabs
             list={[
-              { title: 'Characters', href: '/characters' },
-              { title: 'About', href: '/about' },
+              { title: 'Characters', href: paths.characters },
+              { title: 'About', href: paths.about },
             ]}
           />
         </div>
