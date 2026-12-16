@@ -1,0 +1,64 @@
+@use '/src/styles/base/variables';
+
+.header {
+  width: 100%;
+  border-bottom: 1px solid lightgray;
+  padding: 15px 10px;
+
+  &__content {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    &__filter-part {
+      display: flex;
+      align-items: center;
+      justify-content: end;
+      gap: 15px;
+      width: 100%;
+      max-width: 600px;
+
+      form {
+        flex: 1;
+      }
+
+      &__form {
+        width: 100%;
+        display: flex;
+        align-items: center;
+
+        &:has(input:hover, input:focus) {
+          outline: 1px solid green;
+        }
+
+        &--search {
+          width: 100%;
+          padding-left: 10px;
+
+          input {
+            width: 100%;
+            font-size: 16px;
+            padding-left: 10px;
+            outline: none;
+            border: none;
+          }
+        }
+
+        &--submit {
+          cursor: pointer;
+          transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+          &:enabled:hover {
+            transform: translateY(-3px);
+            box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+            background-color: color-mix(in oklab, variables.$primary, white 20%) !important;
+          }
+        }
+      }
+    }
+  }
+}
