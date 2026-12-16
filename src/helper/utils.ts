@@ -1,3 +1,5 @@
+import { CharacterStatus, type CharacterStatusType } from '@/types/api-types';
+
 export const sleep = async (duration: number) => {
   await new Promise((resolve) => setTimeout(resolve, duration));
 };
@@ -16,4 +18,15 @@ export const attachSearchParams = (
 };
 export const getAvgTemp = (max: number, min: number) => {
   return Math.round((max + min) / 2);
+};
+
+export const getLiveStatus = (value: CharacterStatusType): 'error' | 'primary' | 'secondary' => {
+  switch (value) {
+    case CharacterStatus.Alive:
+      return 'primary';
+    case CharacterStatus.Dead:
+      return 'error';
+    case CharacterStatus.unknown:
+      return 'secondary';
+  }
 };

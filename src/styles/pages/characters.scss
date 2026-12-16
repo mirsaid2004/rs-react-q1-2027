@@ -11,7 +11,7 @@
 
   &__header {
     grid-column: 1/4;
-    margin-block: 25px 20px;
+    margin-top: 25px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -92,6 +92,11 @@
         color: variables.$text-secondary;
       }
 
+      &--active {
+        border: 2px solid variables.$primary;
+        border-radius: variables.$border-lg;
+      }
+
       &__card {
         display: flex;
         align-items: flex-start;
@@ -114,7 +119,7 @@
           }
 
           &__inline {
-            margin-top: 10px;
+            margin-top: 6px;
             display: inline-flex;
             gap: 10px;
           }

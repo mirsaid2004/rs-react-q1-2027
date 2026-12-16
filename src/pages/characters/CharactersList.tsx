@@ -2,14 +2,13 @@ import Badge from '@/components/Badge';
 import Card from '@/components/Card';
 import Image from '@/components/Image';
 import { paths } from '@/helper/route-paths';
+import { getLiveStatus } from '@/helper/utils';
 import {
-  CharacterStatus,
   type CharactersResponse,
   type CharactersSuccessResponse,
-  type CharacterStatusType,
   type ErrorResponse,
 } from '@/types/api-types';
-import { Link, useLocation } from 'react-router';
+import { NavLink, useLocation } from 'react-router';
 
 type CharactersListProps = {
   fetching: boolean;
@@ -49,25 +48,17 @@ const LoadingCharactersList = () => {
   return <div className="characters__content__list--loading">Loading</div>;
 };
 
-const getLiveStatus = (value: CharacterStatusType): 'error' | 'primary' | 'secondary' => {
-  switch (value) {
-    case CharacterStatus.Alive:
-      return 'primary';
-    case CharacterStatus.Dead:
-      return 'secondary';
-    case CharacterStatus.unknown:
-      return 'secondary';
-  }
-};
-
 const SuccessCharactersList = ({ data }: { data: CharactersSuccessResponse }) => {
   const location = useLocation();
   return (
     <div className="characters__content__list--success">
       {data.results.map((elem) => (
-        <Link
+        <NavLink
           key={elem.id}
           to={{ pathname: paths.getCharacterDetail(String(elem.id)), search: location.search }}
+          className={({ isActive }) =>
+            isActive ? 'characters__content__list--success--active' : ''
+          }
         >
           <Card bgColor="primary" className="characters__content__list--success__card">
             <Image alt={elem.name} src={elem.image} />
@@ -79,7 +70,7 @@ const SuccessCharactersList = ({ data }: { data: CharactersSuccessResponse }) =>
               </div>
             </div>
           </Card>
-        </Link>
+        </NavLink>
       ))}
     </div>
   );
