@@ -1,6 +1,8 @@
+import { NoCloudIcon } from '@/assets/iconts';
 import Badge from '@/components/Badge';
 import Card from '@/components/Card';
 import Image from '@/components/Image';
+import Skeleton from '@/components/Skeleton';
 import { paths } from '@/helper/route-paths';
 import { getLiveStatus } from '@/helper/utils';
 import {
@@ -27,6 +29,7 @@ function CharactersList({ fetching, data }: CharactersListProps) {
   console.log({ data });
   return (
     <div className="characters__content__list">
+      <EmptyCharactersList />
       {fetching ? (
         <LoadingCharactersList />
       ) : isEmpty(data) ? (
@@ -41,11 +44,43 @@ function CharactersList({ fetching, data }: CharactersListProps) {
 }
 
 const EmptyCharactersList = () => {
-  return <div className="characters__content__list--empty">Empty</div>;
+  return (
+    <Card bgColor="primary" className="characters__content__list--empty">
+      <Badge status="secondary" className="detail--empty__badge--icon">
+        <NoCloudIcon />
+      </Badge>
+
+      <h3>Character Detail page is empty</h3>
+      <p>
+        Plz click for an character, and it loads the character detail page. If something wrong with
+        loading data, plz check your network
+      </p>
+    </Card>
+  );
 };
 
 const LoadingCharactersList = () => {
-  return <div className="characters__content__list--loading">Loading</div>;
+  return (
+    <div className="characters__content__list--loading">
+      {Array.from({ length: 20 }).map((_, i) => (
+        <Card key={i} bgColor="primary" className="characters__content__list--success__card">
+          <Skeleton
+            style={{
+              height: 60,
+              width: 60,
+            }}
+          />
+          <div className="characters__content__list--success__card__details">
+            <Skeleton style={{ width: 122, height: 22 }} />
+            <div className="characters__content__list--success__card__details__inline">
+              <Skeleton style={{ width: 58, height: 20 }} />
+              <Skeleton style={{ width: 54, height: 20 }} />
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
 };
 
 const SuccessCharactersList = ({ data }: { data: CharactersSuccessResponse }) => {
@@ -76,8 +111,22 @@ const SuccessCharactersList = ({ data }: { data: CharactersSuccessResponse }) =>
   );
 };
 
-const ErrorCharactersList = (_props: { data: ErrorResponse }) => {
-  return <div className="characters__content__list--error">Error</div>;
+const ErrorCharactersList = ({ data }: { data: ErrorResponse }) => {
+  return (
+    <Card size="big" className="characters__content__list--error">
+      <Badge status="error" className="detail--error__badge--icon">
+        <NoCloudIcon />
+      </Badge>
+      <Badge status="error" className="detail--error__badge--name">
+        {String(data.message)}
+      </Badge>
+
+      <h3>Could not Character</h3>
+      <p>
+        MDEV-Character-Catalog returned an error response while fetching the character detail api.
+      </p>
+    </Card>
+  );
 };
 
 export default CharactersList;

@@ -20,6 +20,19 @@ export const getAvgTemp = (max: number, min: number) => {
   return Math.round((max + min) / 2);
 };
 
+export const formatMonthYear = (
+  input: string,
+  options: { locale?: string; timeZone?: string } = {},
+): string | null => {
+  const date = new Date(input);
+
+  return new Intl.DateTimeFormat(options.locale, {
+    month: 'short',
+    year: 'numeric',
+    timeZone: options.timeZone,
+  }).format(date);
+};
+
 export const getLiveStatus = (value: CharacterStatusType): 'error' | 'primary' | 'secondary' => {
   switch (value) {
     case CharacterStatus.Alive:
