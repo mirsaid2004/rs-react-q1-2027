@@ -1,1 +1,76 @@
 @use '/src/styles/base/variables';
+
+.about {
+  max-width: 800px;
+  margin: 25px auto;
+
+  h2 {
+    margin: 0;
+    font-family: variables.$font-grotesk;
+  }
+
+  p {
+    color: variables.$text-secondary;
+    margin-block: 10px 20px;
+  }
+
+  &__cards {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+
+    &--author,
+    &--course {
+      flex: 1;
+
+      h3 {
+        margin-block: 6px;
+        font-family: variables.$font-grotesk;
+      }
+
+      span {
+        color: variables.$text-secondary;
+      }
+
+      a {
+        color: variables.$primary;
+      }
+    }
+  }
+
+  &__footer {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    a {
+      cursor: pointer;
+      transition: ease-in-out 200ms;
+      white-space: nowrap;
+      text-decoration: none;
+      background-color: variables.$surface-secondary;
+      color: variables.$text-secondary;
+      border-radius: variables.$border-lg;
+      padding: 8px 24px;
+      font-size: 16px;
+      transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 0px 5px rgba(0, 128, 0, 0.583);
+        background-color: color-mix(in oklab, variables.$surface-secondary, white 20%) !important;
+      }
+    }
+    a:nth-child(1) {
+      background-color: variables.$primary;
+      color: #fff;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+        background-color: color-mix(in oklab, variables.$primary, white 20%) !important;
+      }
+    }
+  }
+}

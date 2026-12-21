@@ -12,12 +12,12 @@ function About() {
       </p>
 
       <div className="about__cards">
-        <Card bgColor="secondary" className="about__cards__author">
+        <Card bgColor="secondary" className="about__cards--author">
           <span>Author</span>
           <h3>Mirdaid Mirakhmedov</h3>
           <span>@M_DEV · Frontend Track</span>
         </Card>
-        <Card bgColor="secondary" className="about__cards__course">
+        <Card bgColor="secondary" className="about__cards--course">
           <span>Course</span>
           <h3>Modern React & Routing</h3>
           <Link to={'https://rs.school/courses/reactjs'}>Open course syllabus ➜</Link>

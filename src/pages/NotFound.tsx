@@ -6,11 +6,11 @@ import { Link } from 'react-router';
 
 function NotFound() {
   return (
-    <Card bgColor="primary" size="big" className="not-found__card">
-      <Badge status="error" className="not-found__card__badge--icon">
+    <Card bgColor="primary" size="big" className="not-found">
+      <Badge status="error" className="not-found__badge--icon">
         <ExclamationIcon />
       </Badge>
-      <Badge status="error" className="not-found__card__badge--name">
+      <Badge status="error" className="not-found__badge--name">
         404 Not Found
       </Badge>
 
