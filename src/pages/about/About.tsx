@@ -20,7 +20,7 @@ function About() {
         <Card bgColor="secondary" className="about__cards__course">
           <span>Course</span>
           <h3>Modern React & Routing</h3>
-          <span>Open course syllabus ➜</span>
+          <Link to={'https://rs.school/courses/reactjs'}>Open course syllabus ➜</Link>
         </Card>
       </div>
 
