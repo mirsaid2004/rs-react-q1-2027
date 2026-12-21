@@ -5,6 +5,7 @@ import About from './pages/about';
 import Detail from './pages/detail';
 import { paths } from './helper/route-paths';
 import ErrorBoundary from './components/ErrorBoundary';
+import NotFound from './pages/NotFound';
 
 const routes: RouteObject[] = [
   {
@@ -17,6 +18,7 @@ const routes: RouteObject[] = [
         children: [{ path: paths.characterDetail, Component: Detail }],
       },
       { path: paths.about, Component: About },
+      { path: paths.notFound, Component: NotFound },
     ],
     errorElement: <ErrorBoundary />,
   },
