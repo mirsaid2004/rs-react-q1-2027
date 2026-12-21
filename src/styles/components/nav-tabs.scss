@@ -1,0 +1,40 @@
+@use '/src/styles/base/variables';
+
+.nav-tabs-component {
+  border-radius: variables.$border-lg;
+  background-color: variables.$surface-secondary;
+  width: fit-content;
+  padding: 3px;
+  border: 1px solid lightgray;
+  display: flex;
+  gap: 5px;
+
+  &__tab {
+    cursor: pointer;
+    transition: ease-in-out 200ms;
+    white-space: nowrap;
+    text-decoration: none;
+    background-color: variables.$surface-secondary;
+    color: variables.$text-secondary;
+    border-radius: variables.$border-lg;
+    padding: 8px 24px;
+    font-size: 16px;
+    transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0px 0px 5px rgba(0, 128, 0, 0.583);
+      background-color: color-mix(in oklab, variables.$surface-secondary, white 20%) !important;
+    }
+
+    &--active {
+      background-color: variables.$primary;
+      color: #fff;
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+        background-color: color-mix(in oklab, variables.$primary, white 20%) !important;
+      }
+    }
+  }
+}

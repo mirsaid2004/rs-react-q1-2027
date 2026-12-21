@@ -1,0 +1,25 @@
+@use '/src/styles/base/variables';
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  height: 20px;
+  width: 100%;
+  background-color: variables.$surface-secondary;
+  border-radius: variables.$border-lg;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+    animation: shimmer 1s infinite;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}

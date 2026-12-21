@@ -1,0 +1,17 @@
+@use '/src/styles/base/variables';
+
+.header {
+  width: 100%;
+  border-bottom: 1px solid lightgray;
+  padding-block: 15px;
+
+  &__content {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

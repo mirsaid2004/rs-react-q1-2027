@@ -1,0 +1,9 @@
+@use '/src/styles/base/variables';
+
+.image-component {
+  border-radius: variables.$border-lg;
+  aspect-ratio: 1/1;
+  width: 100px;
+  overflow: hidden;
+  object-fit: cover;
+}

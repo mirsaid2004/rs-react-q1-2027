@@ -23,7 +23,12 @@
     "noUncheckedSideEffectImports": true,
 
     /* Types available in tests + Vite config */
-    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom", "node"],
+
+    /* Path Alias support*/
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": ["src", "vitest.setup.ts", "vite.config.ts"]
 }
