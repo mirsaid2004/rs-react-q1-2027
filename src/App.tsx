@@ -1,5 +1,6 @@
-import { Outlet } from 'react-router';
+import { Navigate, Outlet } from 'react-router';
 import Header from './components/Header';
+import { paths } from './helper/route-paths';
 
 /**
  * Placeholder starting point.
@@ -14,6 +15,7 @@ export function App() {
     <main>
       <Header />
       <Outlet />
+      <Navigate to={paths.characters + '?page=1'} replace />
     </main>
   );
 }

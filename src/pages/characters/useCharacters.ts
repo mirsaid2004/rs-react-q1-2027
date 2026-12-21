@@ -5,21 +5,33 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 
 function useCharacters() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const [fetching, setFetching] = useState(false);
   const [data, setData] = useState<CharactersResponse | null>(null);
 
   const name = params.get('search') || '';
-  const page = Number(params.get('page') || 1);
+  let page = params.get('page') ? Number(params.get('page')) : null;
 
   useEffect(() => {
+    if (!page) {
+      setParams((pre) => {
+        pre.set('page', '1');
+        return pre;
+      });
+    }
+
     const abortController = new AbortController();
 
     (async function () {
       setFetching(true);
+
       await sleep(1000);
 
-      const charactersData = await apiBase.getCharacters({ name, page }, abortController.signal);
+      const charactersData = await apiBase.getCharacters(
+        { name, page: page || 1 },
+        abortController.signal,
+      );
+      if (abortController.signal.aborted) return;
 
       setData(charactersData);
       setFetching(false);
@@ -28,7 +40,7 @@ function useCharacters() {
     return () => {
       abortController.abort();
     };
-  }, [name, page]);
+  }, [name, page, setParams]);
 
   return { data, fetching };
 }

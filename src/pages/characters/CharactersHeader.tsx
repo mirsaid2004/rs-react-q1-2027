@@ -12,9 +12,12 @@ function CharactersHeader({ fetching }: CharactersHeaderProps) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [searchValue, setSearchValue] = useState(searchParams.get('search') || '');
 
-  const onSubmit = () => {
-    setSearchParams((params) => {
-      return { ...params, search: searchValue, page: 1 };
+  const onSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSearchParams((pre) => {
+      pre.set('search', searchValue);
+      pre.set('page', '1');
+      return pre;
     });
   };
 
@@ -28,7 +31,7 @@ function CharactersHeader({ fetching }: CharactersHeaderProps) {
         <Card size="small" className="characters__header__filter">
           <Input
             icon={<SearchIcon />}
-            placeholder="Search city..."
+            placeholder="Search character..."
             className="characters__header__filter--search"
             value={searchValue}
             disabled={fetching}

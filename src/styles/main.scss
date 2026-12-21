@@ -32,6 +32,10 @@ body {
   font-family: variables.$font-base;
 }
 
+main {
+  padding-inline: 10px;
+}
+
 *,
 *::after,
 *::before {

@@ -17,9 +17,11 @@ function useDetail() {
 
     (async function () {
       setFetching(true);
+
       await sleep(1000);
 
       const charactersData = await apiBase.getCharacterDetail(id, abortController.signal);
+      if (abortController.signal.aborted) return;
 
       setData(charactersData);
       setFetching(false);
