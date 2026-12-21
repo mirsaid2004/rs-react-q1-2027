@@ -1,6 +1,7 @@
-import { Navigate, Outlet } from 'react-router';
+import { Outlet, useLocation, useNavigate } from 'react-router';
 import Header from './components/Header';
 import { paths } from './helper/route-paths';
+import { useEffect } from 'react';
 
 /**
  * Placeholder starting point.
@@ -11,11 +12,19 @@ import { paths } from './helper/route-paths';
  * you go, and record each decision in CHANGELOG.md.
  */
 export function App() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const isHomepage = location.pathname === '/';
+
+  useEffect(() => {
+    if (isHomepage) navigate(paths.characters + '?page=1', { replace: true });
+  }, [navigate, isHomepage]);
+
   return (
     <main>
       <Header />
       <Outlet />
-      <Navigate to={paths.characters + '?page=1'} replace />
     </main>
   );
 }

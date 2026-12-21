@@ -25,9 +25,10 @@ function About() {
       </div>
 
       <div className="about__footer">
-        <Link to={paths.main} className="about__footer__link--characters">
+        <Link to={paths.characters} className="about__footer__link--characters">
           Back to characters
-        </Link>
+        </Link>{' '}
+        <br />
         <Link to={paths.notFound} className="about__footer__link--404">
           Preview 404 route →
         </Link>
