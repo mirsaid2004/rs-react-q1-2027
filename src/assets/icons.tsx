@@ -1,12 +1,12 @@
 type SvgProps = React.SVGProps<SVGSVGElement>;
-export const ScienceIcon = (props: SvgProps) => {
+export const CartIcon = (props: SvgProps) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24" {...props}>
       <path d="M0 0h24v24H0z" fill="none" />
-      <path
-        fill="currentColor"
-        d="M13 11.33L18 18H6l5-6.67V6h2m2.96-2H8.04c-.42 0-.65.48-.39.81L9 6.5v4.17L3.2 18.4c-.49.66-.02 1.6.8 1.6h16c.82 0 1.29-.94.8-1.6L15 10.67V6.5l1.35-1.69c.26-.33.03-.81-.39-.81"
-      />
+      <g fill="none" stroke="currentColor" strokeLinejoin="round" strokeWidth="2">
+        <path d="M5 7h13.79a2 2 0 0 1 1.99 2.199l-.6 6A2 2 0 0 1 18.19 17H8.64a2 2 0 0 1-1.962-1.608z" />
+        <path strokeLinecap="round" d="m5 7l-.81-3.243A1 1 0 0 0 3.22 3H2m6 18h2m6 0h2" />
+      </g>
     </svg>
   );
 };
