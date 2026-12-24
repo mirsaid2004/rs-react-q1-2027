@@ -1,0 +1,24 @@
+@use 'fonts';
+
+$primary: #00652c;
+$secondary: #c4edc6;
+
+// background colors
+$surface-primary: #f7faf8;
+$surface-secondary: #f1f4f2;
+$surface-error: #ffdad6;
+
+// text colors
+$text-primary: #181c1b;
+$text-secondary: #3f493f;
+$text-brown: #854600;
+$text-error: #93000a;
+
+// border values
+$border-full: 9999px;
+$border-lg: 20px;
+
+// font values
+$font-grotesk: 'Space Grotesk', sans-serif;
+$font-mono: 'Space Mono', monospace;
+$font-base: 'Instrument Sans', sans-serif;

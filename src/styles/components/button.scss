@@ -1,0 +1,35 @@
+@use '/src/styles/base/variables';
+
+.button {
+  border: none;
+
+  &:disabled {
+    background-color: lightgrey !important;
+    color: white !important;
+  }
+
+  &[data-type='primary'] {
+    background-color: variables.$primary;
+    color: white;
+  }
+
+  &[data-type='secondary'] {
+    background-color: variables.$surface-secondary;
+    color: variables.$text-secondary;
+  }
+
+  &[data-border-radius='lg'] {
+    border-radius: variables.$border-lg;
+  }
+  &[data-border-radius='full'] {
+    border-radius: variables.$border-full;
+  }
+
+  &[data-size='small'] {
+    padding: 4px 16px;
+  }
+  &[data-size='big'] {
+    padding: 8px 24px;
+    font-size: 16px;
+  }
+}

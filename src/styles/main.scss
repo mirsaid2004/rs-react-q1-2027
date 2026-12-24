@@ -1,0 +1,43 @@
+@use 'base/variables';
+@use 'base/fonts';
+
+// NOTE: components import
+@import 'components/logo.scss';
+@import 'components/card.scss';
+@import 'components/input.scss';
+@import 'components/button.scss';
+@import 'components/nav-tabs.scss';
+@import 'components/badge.scss';
+@import 'components/skeleton.scss';
+@import 'components/image.scss';
+@import 'components/header';
+@import 'components/error-boundary.scss';
+
+// NOTE: pages import
+@import 'pages/about.scss';
+@import 'pages/characters.scss';
+@import 'pages/character-detail.scss';
+@import 'pages/not-found.scss';
+
+// NOTE: widgets import
+// @import 'widgets/weather.scss';
+// @import 'widgets/saved-locations.scss';
+// @import 'widgets/error-boundary.scss';
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: variables.$surface-primary;
+  color: variables.$text-primary;
+  font-family: variables.$font-base;
+}
+
+main {
+  padding-inline: 10px;
+}
+
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
