@@ -1,0 +1,175 @@
+@use '/src/styles/base/variables';
+
+.detail {
+  height: fit-content;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    &__title-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+
+      span {
+        font-family: variables.$font-mono;
+        font-size: 18px;
+      }
+    }
+    &__close {
+      display: flex;
+      padding: 10px;
+      border-radius: variables.$border-lg;
+      background-color: #dae6d7;
+      flex: 0;
+      width: 40px;
+      aspect-ratio: 1/1;
+      transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+        background-color: color-mix(in oklab, variables.$secondary, white 20%) !important;
+      }
+    }
+  }
+
+  &--success,
+  &--loading {
+    &__sub-header {
+      margin-block: 20px;
+      padding-block: 30px;
+      border-block: 1px solid rgba(211, 211, 211, 0.671);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 100%;
+      color: variables.$text-secondary;
+
+      img {
+        flex: none;
+        align-self: flex-start;
+        width: 120px;
+      }
+
+      h3 {
+        flex: 1;
+        width: 100%;
+        margin: 0;
+        font-size: 25px;
+        color: variables.$text-primary;
+      }
+
+      &__inline {
+        margin-top: 6px;
+        display: inline-flex;
+        gap: 10px;
+      }
+    }
+
+    &__catalogs {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, 1fr);
+
+      &__catalog {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+
+        span:nth-child(1) {
+          font-size: 14px;
+          color: variables.$text-secondary;
+        }
+        span:nth-child(2) {
+          font-size: 18px;
+          font-weight: 500;
+          color: variables.$text-primary;
+          font-family: variables.$font-grotesk;
+        }
+      }
+    }
+
+    &__footer {
+      display: flex;
+      border-top: 1px solid rgba(211, 211, 211, 0.759);
+      margin-top: 25px;
+      padding-top: 20px;
+      justify-content: space-between;
+      align-items: center;
+
+      span:nth-child(1) {
+        font-family: variables.$font-mono;
+        color: variables.$text-secondary;
+      }
+      span:nth-child(2) {
+        font-family: variables.$font-grotesk;
+        color: variables.$primary;
+      }
+    }
+  }
+
+  &--error,
+  &--empty {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    margin-block: 20px;
+    padding-block: 30px;
+    border-top: 1px solid rgba(211, 211, 211, 0.671);
+
+    &__badge {
+      &--icon {
+        padding: 20px;
+        font-size: 30px;
+
+        border-radius: variables.$border-full;
+      }
+
+      &--name {
+        padding: 6px 8px;
+        font-weight: 500;
+        font-size: 14px;
+      }
+    }
+
+    h3 {
+      font-size: 25px;
+      font-family: variables.$font-grotesk;
+      margin: 0;
+    }
+
+    p {
+      color: variables.$text-secondary;
+      margin: 0;
+      max-width: 600px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    &__action {
+      margin: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      &--secondary {
+        display: inline-flex;
+        gap: 10px;
+        cursor: pointer;
+        transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+        &:enabled:hover {
+          transform: translateY(-3px);
+          box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+          background-color: color-mix(in oklab, variables.$secondary, white 20%) !important;
+        }
+      }
+    }
+  }
+}

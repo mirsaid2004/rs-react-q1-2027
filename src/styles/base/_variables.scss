@@ -1,0 +1,32 @@
+@use 'fonts';
+
+$primary: #00652c;
+$secondary: #c4edc6;
+$primary-dark: #79db8d;
+$secondary-dark: #2e5134;
+
+// background colors
+$surface-primary: #f7faf8;
+$surface-secondary: #f1f4f2;
+$surface-error: #ffdad6;
+$surface-primary-dark: #101413;
+$surface-secondary-dark: #0b0f0e;
+$surface-default-dark: #1c201f;
+
+// text colors
+$text-primary: #181c1b;
+$text-secondary: #3f493f;
+$text-brown: #854600;
+$text-error: #93000a;
+$text-primary-dark: #e0e3e1;
+$text-secondary-dark: #becabc;
+$text-black-dark: #003916;
+
+// border values
+$border-full: 9999px;
+$border-lg: 20px;
+
+// font values
+$font-grotesk: 'Space Grotesk', sans-serif;
+$font-mono: 'Space Mono', monospace;
+$font-base: 'Instrument Sans', sans-serif;

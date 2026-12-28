@@ -1,0 +1,202 @@
+@use '/src/styles/base/variables';
+
+.default-btn {
+  margin-top: auto;
+
+  cursor: pointer;
+  transition: ease-in-out 200ms;
+  white-space: nowrap;
+  text-decoration: none;
+  background-color: variables.$surface-secondary;
+  color: variables.$text-secondary;
+  border-radius: variables.$border-lg;
+  padding: 8px 24px;
+  font-size: 16px;
+  transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+}
+
+.products {
+  &__header {
+    margin-block: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h3 {
+      font-family: variables.$font-grotesk;
+      font-size: 35px;
+      margin: 0;
+    }
+    span {
+      margin: 0;
+      color: variables.$text-secondary;
+    }
+  }
+
+  // &__content {
+  //   display: grid;
+  //   gap: 20px;
+  //   grid-template-columns: 1fr;
+
+  //   &:has(.detail) {
+  //     grid-template-columns: 3fr 2fr;
+  //   }
+  // }
+
+  &__list {
+    &--success,
+    &--loading {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+
+      &__card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        height: 100%;
+
+        img {
+          flex: none;
+          align-self: flex-start;
+          object-fit: contain;
+          object-position: top;
+          width: 100%;
+          aspect-ratio: 1/1;
+          border-radius: variables.$border-lg;
+        }
+
+        &__details {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          width: 100%;
+
+          h3 {
+            margin: 0;
+            font-size: 18px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+          }
+
+          &__inline {
+            h4 {
+              margin: 0;
+              font-family: variables.$font-mono;
+              font-weight: 500;
+              font-size: 16px;
+            }
+
+            width: 100%;
+            margin: 8px 0 15px 0;
+            display: inline-flex;
+            justify-content: space-between;
+            gap: 10px;
+
+            .badge {
+              max-width: 120px;
+              white-space: nowrap;
+              overflow: hidden;
+              text-overflow: ellipsis;
+            }
+          }
+
+          &__action {
+            width: 100%;
+            @extend .default-btn;
+
+            &:hover {
+              transform: translateY(-3px);
+              box-shadow: 0px 0px 5px rgba(0, 128, 0, 0.583);
+              background-color: color-mix(in oklab, variables.$primary, white 20%) !important;
+            }
+
+            &--active {
+              background-color: variables.$secondary !important;
+              color: variables.$primary !important;
+
+              @extend .default-btn;
+              &:hover {
+                transform: translateY(-3px);
+                color: #fff !important;
+                box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+                background-color: color-mix(in oklab, variables.$primary, white 20%) !important;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &--error,
+    &--empty {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      width: 100%;
+      margin-block: 20px;
+      padding-block: 30px;
+      border-top: 1px solid rgba(211, 211, 211, 0.671);
+
+      &__badge {
+        &--icon {
+          padding: 20px;
+          font-size: 30px;
+
+          border-radius: variables.$border-full;
+        }
+
+        &--name {
+          padding: 6px 8px;
+          font-weight: 500;
+          font-size: 14px;
+        }
+      }
+
+      h3 {
+        font-size: 25px;
+        font-family: variables.$font-grotesk;
+        margin: 0;
+        text-align: center;
+      }
+
+      p {
+        color: variables.$text-secondary;
+        margin: 0;
+        max-width: 600px;
+        font-size: 14px;
+        text-align: center;
+      }
+    }
+  }
+}
+
+[data-theme='dark'] {
+  .products__header span {
+    color: variables.$text-secondary-dark;
+  }
+
+  .products__list--success__card__details__action {
+    background-color: variables.$primary-dark !important;
+    color: variables.$text-black-dark !important;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+      background-color: color-mix(in oklab, variables.$primary-dark, white 20%) !important;
+    }
+
+    &--active {
+      &:hover {
+        transform: translateY(-3px);
+        color: variables.$text-black-dark !important;
+        box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+        background-color: color-mix(in oklab, variables.$primary-dark, white 20%) !important;
+      }
+    }
+  }
+}
