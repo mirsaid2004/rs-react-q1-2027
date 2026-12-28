@@ -4,33 +4,26 @@ import Image from './Image';
 import Button from './Button';
 import { CloseIcon } from '@/assets/icons';
 import { formatCents, formatPrice, toCents } from '@/helper/price';
+import { useCartStore, type CartState } from '@/store/cart';
+import { memo } from 'react';
 
-const SAMPLE_CARTS = [
-  {
-    id: 1,
-    image: 'https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png',
-    title: 'Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops',
-    price: 100,
-  },
-  {
-    id: 2,
-    image: 'https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png',
-    title: 'Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops',
-    price: 100,
-  },
-];
 function Cart() {
+  const products = useCartStore((store) => store.products);
+
+  if (!products) return;
+
   const overallPrice = formatCents(
-    SAMPLE_CARTS.reduce((acc, elem) => toCents(elem.price) + acc, 0),
+    products.reduce((acc, elem) => toCents(elem.overallPrice) + acc, 0),
   );
+
   return (
     <Card size="big" className="cart">
       <div className="cart__header">
         <h3>Your cart</h3>
-        <Badge status="primary">{2} items</Badge>
+        <Badge status="primary">{products.length} items</Badge>
       </div>
       <div className="cart__items">
-        {SAMPLE_CARTS.map((item) => (
+        {products.map((item) => (
           <CartItem key={item.id} data={item} />
         ))}
       </div>
@@ -42,7 +35,11 @@ function Cart() {
   );
 }
 
-const CartItem = ({ data }: { data: (typeof SAMPLE_CARTS)[number] }) => {
+const CartItem = memo(({ data }: { data: CartState['products'][number] }) => {
+  const increment = useCartStore((state) => state.increment);
+  const decrement = useCartStore((state) => state.decrement);
+  const removeProduct = useCartStore((state) => state.removeProduct);
+
   return (
     <div className="cart__items__item">
       <div className="cart__items__item--upper">
@@ -51,20 +48,38 @@ const CartItem = ({ data }: { data: (typeof SAMPLE_CARTS)[number] }) => {
           <p>{data.title}</p>
           <span>{formatPrice(data.price)} each</span>
         </div>
-        <Button type="secondary">
+        <Button
+          type="secondary"
+          aria-label={`Remove product ${data.title}`}
+          onClick={() => removeProduct(data.id)}
+        >
           <CloseIcon />
         </Button>
       </div>
       <div className="cart__items__item--bottom">
         <div className="cart__items__item--bottom__counter">
-          <Button type="secondary">-</Button>
-          <span>{0}</span>
-          <Button type="secondary">+</Button>
+          <Button
+            type="secondary"
+            aria-label={`Decrement product: ${data.title}`}
+            onClick={() => decrement(data.id)}
+          >
+            -
+          </Button>
+          <span>{data.count}</span>
+          <Button
+            type="secondary"
+            aria-label={`Increment product: ${data.title}`}
+            onClick={() => increment(data.id)}
+          >
+            +
+          </Button>
         </div>
-        <h4>{formatPrice(data.price)}</h4>
+        <h4>{formatPrice(data.overallPrice)}</h4>
       </div>
     </div>
   );
-};
+});
+
+CartItem.displayName = 'CartItem';
 
 export default Cart;

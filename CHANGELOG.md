@@ -1,5 +1,11 @@
 # Decision log — Mini-shop (Task 3)
 
+## Context-vs-store rationale
+
+- Context-api: Well context api is used for theme light/dark mode. Context api is really goood for maintaining low volume data with minimal state actions. Currently theme context hook is being used on header only. So when theme gets updated, only theme toggle components gets rerendered cause the context hook is being used only there.
+- Store (Zustand): for store i chose zustand, cause it is minimal, low boilerplate code is written and easier to implement rightaway (using middleware functions also really easy). So using store dependecies like zustand, rtk, and others facilitate to write complex store with so many action functions.
+- Difference: Context-api is one directional, it gets wrapped to top parent component and data flows to down children components. However, in store the data is seperate from components tree, it is like one global store out of react tree. When it comes to usage, whereever we call and use context that component gets rerendered when the context data gets changed. On other hand, the store packages are able to make partial updates, and we can minimize the rerenders and keep updated the important part itself.
+
 ## 2026-12-24 — Choosing the app's views
 
 - **Did:** Planned the views. No code written yet.
@@ -39,3 +45,75 @@
 - **Decision & justification:** Deferred by student — asked when the theme should be saved; no answer yet.
 - **Concepts explained:** Applying a theme vs saving the user's preference.
 - **TODO:** `system` is still overwritten in `localStorage`.
+
+## 2026-12-28 — State library chosen: Zustand
+
+- **Did:** Chose the library; nothing implemented yet.
+- **Options considered:** Redux Toolkit or Zustand. Criteria: setup code, selective subscriptions, update model, persistence, resetting between tests, Task 4 pairing. Reading: `docs/state-management.md`.
+- **Decision & justification:** Zustand — "it is simpler to use with slices, I won't be implementing RTK boilerplate codes and it has some strict code design to follow. However on Zustand everything is clear and simple."
+- **Concepts explained:** Zustand pairs with TanStack Query in Task 4.
+- **TODO:** Choose the store shape and the persistence approach.
+
+## 2026-12-28 — Cart store (written by the student)
+
+- **Did:** The student installed Zustand and wrote `src/store/cart.ts`: items hold a product copy plus `count` and `overallPrice`, with add, remove, increment, decrement and `getProduct`, persisted to `localStorage` with `persist`. Reviewed; not yet connected to the UI.
+- **Options considered:** Product copy vs id and quantity; stored vs calculated totals; `persist` middleware vs a custom hook. Reading: `docs/state-management.md`.
+- **Decision & justification:** Chose a product copy with stored `overallPrice`, and `persist` middleware. Own-words reason not given yet — asked.
+- **Concepts explained:** Derived data; selectors and why a stable function does not trigger re-renders.
+- **TODO:** Decrement goes below 1; adding twice duplicates an item; `getProduct` is unsafe to render from; cart totals not built; theme saving still open.
+
+## 2026-12-28 — Cart store fixes (written by the student)
+
+- **Did:** The student made decrement remove an item at quantity 1 and made `addProduct` ignore duplicates. Type check and the existing test pass; the fixes have no store tests yet.
+- **Options considered:** None new.
+- **Decision & justification:** Unresolved (not student's call) — no new decision in this step; the reasons for the store shape and `persist` are still owed.
+- **Concepts explained:** Type casts vs types that TypeScript can check.
+- **TODO:** Remove the cast in `decrement`; `getProduct` subscription issue; cart totals; store tests.
+
+## 2026-12-28 — Removed the type cast (written by the student)
+
+- **Did:** The student replaced the cast in `decrement` with `.filter((elem) => elem !== null)`. Type check and the existing test pass.
+- **Options considered:** Type guard in `.filter()`, `flatMap`, or separating remove from update.
+- **Decision & justification:** Fixed with a condition in `.filter()` so TypeScript can infer the type; no separate reason given.
+- **Concepts explained:** `filter(Boolean)` does not narrow types; an explicit condition does.
+- **TODO:** Selectors (`getProduct`, totals), store tests, reasons for the store shape and `persist`.
+
+## 2026-12-28 — Review of the app (testing excluded)
+
+- **Did:** The student connected the store to the product cards and cart. The assistant reviewed the code, ran build, lint, format and coverage, and tried the built app in a browser. No app code changed.
+- **Options considered:** None.
+- **Decision & justification:** Unresolved (not student's call) — review only. Own-words reasons still owed for Context, React Router, the store shape and `persist`.
+- **Concepts explained:** Selecting only the value a component renders; counting cart lines vs units.
+- **TODO:** Cart remove (×) button does nothing; product card re-renders on quantity changes; `system` theme lost after first visit; page overflows on mobile; Context-vs-store rationale missing; leftover text from another project; no deploy link seen; store, component, theme and E2E tests (coverage 55% statements).
+
+## 2026-12-28 — Cart remove button and theme saving
+
+- **Did:** The student wired up the cart remove button. Theme code left as is.
+- **Options considered:** Saving the theme only on a user's choice vs saving the resolved theme in the effect.
+- **Decision & justification:** Keep saving the resolved theme: `system` is intentionally not stored — "it is necessary to catch it on early visit and that's it".
+- **Concepts explained:** With this design, later OS theme changes are not followed after a reload.
+- **TODO:** Context-vs-store rationale; product card re-renders; mobile layout; tests.
+
+## 2026-12-29 — Aria labels and Context-vs-store rationale (written by the student)
+
+- **Did:** The student added `aria-label`s to the cart remove, decrement and increment buttons and wrote the rationale in `README.md`. The product card selector on disk is unchanged.
+- **Options considered:** Selecting the whole cart item vs only whether it is in the cart. Mobile layout: not listed in `docs/TASK.md`.
+- **Decision & justification:** Theme in Context because only the header toggle reads it; cart in Zustand for partial updates and little boilerplate (full text in `README.md`). Mobile layout skipped — "not important".
+- **Concepts explained:** A selector's return value decides when a component re-renders.
+- **TODO:** Product card selector; tests; deploy.
+
+## 2026-12-29 — Product card selector (written by the student)
+
+- **Did:** The student changed the card selector to use `.some()`, so it returns only whether the product is in the cart. Type check and the existing test pass.
+- **Options considered:** Selecting the whole cart item vs a yes/no value.
+- **Decision & justification:** Select the yes/no value — "to keep only existence, not getting the product itself".
+- **Concepts explained:** Derived values are recalculated after reload; selector results decide re-renders.
+- **TODO:** `useShallow` is still around a boolean; tests; deploy.
+
+## 2026-12-29 — Card selector retested
+
+- **Did:** The student removed `useShallow`. In the built app: add, increment, reload and cart remove all showed the correct card button text.
+- **Options considered:** None new.
+- **Decision & justification:** Unresolved (not student's call) — verification only.
+- **Concepts explained:** None new.
+- **TODO:** Store, component, theme and E2E tests; deploy.

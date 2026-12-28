@@ -12,6 +12,12 @@ A pre-configured starter for **Task 3** of the RS School React course (AI era). 
   `CLAUDE.md`).
 - 📝 **Your decision log:** [`CHANGELOG.md`](./CHANGELOG.md) — **mandatory** (missing = -90 points).
 
+## Context-vs-store rationale
+
+- Context-api: Well context api is used for theme light/dark mode. Context api is really goood for maintaining low volume data with minimal state actions. Currently theme context hook is being used on header only. So when theme gets updated, only theme toggle components gets rerendered cause the context hook is being used only there.
+- Store (Zustand): for store i chose zustand, cause it is minimal, low boilerplate code is written and easier to implement rightaway (using middleware functions also really easy). So using store dependecies like zustand, rtk, and others facilitate to write complex store with so many action functions.
+- Difference: Context-api is one directional, it gets wrapped to top parent component and data flows to down children components. However, in store the data is seperate from components tree, it is like one global store out of react tree. When it comes to usage, whereever we call and use context that component gets rerendered when the context data gets changed. On other hand, the store packages are able to make partial updates, and we can minimize the rerenders and keep updated the important part itself.
+
 ## How to use this repo
 
 1. **Create your own repository from the `rs-react-setup` template:** on GitHub, click **Use this template →

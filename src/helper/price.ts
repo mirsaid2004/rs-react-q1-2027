@@ -10,6 +10,10 @@ export function toCents(amount: number): number {
   return sign * (whole * 100 + frac);
 }
 
+export function fromCents(amount: number): number {
+  return amount / 100;
+}
+
 export function formatCents(cents: number, currency = 'USD', locale = 'en-US'): string {
   return new Intl.NumberFormat(locale, {
     style: 'currency',

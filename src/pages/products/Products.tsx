@@ -12,6 +12,7 @@ import Skeleton from '@/components/Skeleton';
 import Image from '@/components/Image';
 import Button from '@/components/Button';
 import { formatPrice } from '@/helper/price';
+import { useCartStore } from '@/store/cart';
 
 const isEmpty = (data: ProductsResponse | null) => {
   return !data;
@@ -116,6 +117,20 @@ const SuccessProductsList = ({ data }: { data: ProductsSuccessResponse }) => {
 };
 
 const Product = ({ product }: { product: ProductDetailSuccessResponse }) => {
+  const alreadyAdded = useCartStore((state) =>
+    state.products.some((elem) => elem.id === product.id),
+  );
+  const addProduct = useCartStore((store) => store.addProduct);
+  const removeProduct = useCartStore((store) => store.removeProduct);
+
+  const handleAction = () => {
+    if (!alreadyAdded) {
+      return addProduct({ ...product, overallPrice: product.price, count: 1 });
+    }
+
+    removeProduct(product.id);
+  };
+
   return (
     <Card bgColor="primary" className="products__list--success__card">
       <Image alt={product.title} src={product.image} />
@@ -128,9 +143,10 @@ const Product = ({ product }: { product: ProductDetailSuccessResponse }) => {
         <Button
           type="primary"
           size="big"
-          className="products__list--success__card__details__action--active"
+          className={`products__list--success__card__details__action${alreadyAdded ? '--active' : ''}`}
+          onClick={handleAction}
         >
-          Add to cart
+          {alreadyAdded ? 'Remove from cart' : 'Add to cart'}
         </Button>
       </div>
     </Card>
