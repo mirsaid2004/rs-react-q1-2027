@@ -6,13 +6,16 @@ import { ThemeProvider } from './context/theme-context';
 // Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
 // Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
 describe('App', () => {
+  beforeEach(() => {
+    vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener, removeEventListener }));
+  });
   it('renders the starting heading', () => {
     render(
-      <ThemeProvider>
-        <MemoryRouter>
+      <MemoryRouter>
+        <ThemeProvider>
           <App />
-        </MemoryRouter>
-      </ThemeProvider>,
+        </ThemeProvider>
+      </MemoryRouter>,
     );
     expect(screen.getByRole('heading', { name: /MDEV Mini-shop/iu })).toBeInTheDocument();
   });

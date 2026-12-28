@@ -23,3 +23,11 @@
 - **Decision & justification:** Chose React Context, following the system preference and saving to `localStorage`. Own-words reason not given yet — asked. The same applies to using React Router.
 - **Concepts explained:** Sass variable scope; build-time Sass variables vs CSS custom properties; router context in tests.
 - **TODO:** System preference is not detected yet; the resolved theme overwrites `system` in storage; `App.test.tsx` fails (no `ThemeProvider` or router); theme tests not written; rationale for Context vs store (Feature 6).
+
+## 2026-12-28 — App smoke test fixed (written by the student)
+
+- **Did:** The student wrapped `App` in `MemoryRouter` and `ThemeProvider` and stubbed `matchMedia` with `vi.stubGlobal` in `App.test.tsx`. The test passes (1 of 1).
+- **Options considered:** `MemoryRouter` vs `createMemoryRouter`; `matchMedia` stub in the test file vs `vitest.setup.ts`. Reading: Vitest "mocking globals".
+- **Decision & justification:** Used `MemoryRouter` and a stub in the test file. Own-words reason not given.
+- **Concepts explained:** jsdom lacks `matchMedia`; stubbing globals; components need their providers in tests.
+- **TODO:** System preference detection and `system` being overwritten in storage are still open; theme tests not written.
