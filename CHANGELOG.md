@@ -173,3 +173,19 @@
 - **Decision & justification:** Component tests mock the store and theme hook; no reason given.
 - **Concepts explained:** Coverage margin; testing behavior vs calls.
 - **TODO:** Theme context tests; 38 lint warning lines; unused `vi.unmock` or mock file; Playwright tests; deploy.
+
+## 2026-12-29 — Theme E2E failure diagnosed
+
+- **Did:** The student wrote four Playwright specs (3 pass) and changed the theme initialisation. The theme spec failed because a preview server started before the change was reused, serving the old build. No code changed by the assistant.
+- **Options considered:** None.
+- **Decision & justification:** Unresolved (not student's call) — diagnosis only.
+- **Concepts explained:** `reuseExistingServer` and stale builds; initial state vs setting state again in an effect.
+- **TODO:** Rerun E2E after stopping the old server; check whether `initialRef` and the `system` listener are still needed.
+
+## 2026-12-29 — Playwright specs pass
+
+- **Did:** The student stopped the old preview server and ran `pnpm e2e`: fresh build, 4 of 4 specs pass (add to cart, change quantity, persistence across navigation, theme toggle). Product requests are stubbed with `page.route`.
+- **Options considered:** Stubbed responses vs the real API.
+- **Decision & justification:** Stub with `page.route`; no reason given.
+- **Concepts explained:** None new.
+- **TODO:** Theme context tests; lint warnings; theme effect cleanup; deploy.
