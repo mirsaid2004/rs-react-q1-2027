@@ -3,7 +3,7 @@ import Card from './Card';
 import Image from './Image';
 import Button from './Button';
 import { CloseIcon } from '@/assets/icons';
-import { formatCents, formatPrice, toCents } from '@/helper/price';
+import { formatPrice, toCents } from '@/helper/price';
 import { useCartStore, type CartState } from '@/store/cart';
 import { memo } from 'react';
 
@@ -12,15 +12,19 @@ function Cart() {
 
   if (!products?.length) return null;
 
-  const overallPrice = formatCents(
-    products.reduce((acc, elem) => toCents(elem.overallPrice) + acc, 0),
+  const { overallPrice, overallQuantity } = products.reduce(
+    (acc, elem) => ({
+      overallQuantity: elem.count + acc.overallQuantity,
+      overallPrice: toCents(elem.overallPrice) + acc.overallPrice,
+    }),
+    { overallPrice: 0, overallQuantity: 0 },
   );
 
   return (
     <Card size="big" className="cart">
       <div className="cart__header">
         <h3>Your cart</h3>
-        <Badge status="primary">{products.length} items</Badge>
+        <Badge status="primary">{overallQuantity} items</Badge>
       </div>
       <div className="cart__items">
         {products.map((item) => (
@@ -29,7 +33,7 @@ function Cart() {
       </div>
       <div className="cart__footer">
         <h3>Total</h3>
-        <h4>{overallPrice}</h4>
+        <h4>{formatPrice(overallPrice)}</h4>
       </div>
     </Card>
   );
