@@ -16,10 +16,6 @@
 }
 
 .products {
-  width: 100%;
-  max-width: 1150px;
-  margin: 0 auto;
-
   &__header {
     margin-block: 25px;
     display: flex;
@@ -75,10 +71,11 @@
         img {
           flex: none;
           align-self: flex-start;
-          object-fit: cover;
+          object-fit: contain;
           object-position: top;
           width: 100%;
           aspect-ratio: 1/1;
+          border-radius: variables.$border-lg;
         }
 
         &__details {

@@ -11,6 +11,7 @@ import { NoCloudIcon } from '@/assets/icons';
 import Skeleton from '@/components/Skeleton';
 import Image from '@/components/Image';
 import Button from '@/components/Button';
+import { formatPrice } from '@/helper/price';
 
 const isEmpty = (data: ProductsResponse | null) => {
   return !data;
@@ -121,7 +122,7 @@ const Product = ({ product }: { product: ProductDetailSuccessResponse }) => {
       <div className="products__list--success__card__details">
         <h3>{product.title}</h3>
         <div className="products__list--success__card__details__inline">
-          <h4>${product.price}</h4>
+          <h4>{formatPrice(product.price)}</h4>
           <Badge status={'primary'}>{product.category}</Badge>
         </div>
         <Button

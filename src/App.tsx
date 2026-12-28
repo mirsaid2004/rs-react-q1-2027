@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 import Header from './components/Header';
+import Cart from './components/Cart';
 
 /**
  * Placeholder starting point.
@@ -13,7 +14,10 @@ export function App() {
   return (
     <main>
       <Header />
-      <Outlet />
+      <div className="main-content">
+        <Outlet />
+        <Cart />
+      </div>
     </main>
   );
 }

@@ -1,0 +1,150 @@
+@use '/src/styles/base/variables';
+
+.cart-default-btn {
+  cursor: pointer;
+  transition: ease-in-out 200ms;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  aspect-ratio: 1/1;
+  font-size: 20px;
+  font-weight: 500;
+  border-radius: variables.$border-full;
+  transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 0px 5px rgba(0, 128, 0, 0.583);
+    background-color: color-mix(in oklab, variables.$secondary, white 20%) !important;
+  }
+}
+
+.cart {
+  margin-top: 25px;
+  height: fit-content;
+
+  &__header {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    justify-content: space-between;
+
+    h3 {
+      margin: 0;
+      font-family: variables.$font-grotesk;
+      font-size: 25px;
+    }
+
+    .badge {
+      padding: 5px 10px;
+    }
+  }
+
+  &__items {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    &__item {
+      max-width: 400px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid lightgray;
+
+      &--upper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        img {
+          flex: none;
+          align-self: flex-start;
+          object-fit: cover;
+          object-position: top;
+          width: 80px;
+          aspect-ratio: 1/1;
+          border-radius: variables.$border-lg;
+        }
+
+        p {
+          margin: 0;
+          font-family: variables.$font-grotesk;
+          font-size: 18px;
+          font-weight: 500;
+          overflow: hidden;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+        }
+
+        span {
+          color: variables.$text-secondary;
+          font-family: variables.$font-mono;
+          margin-top: 5px;
+        }
+
+        button {
+          align-self: flex-start;
+          @extend .cart-default-btn;
+        }
+      }
+
+      &--bottom {
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        h4 {
+          margin: 0;
+          font-family: variables.$font-grotesk;
+          font-size: 18px;
+          font-weight: 500;
+        }
+
+        &__counter {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          border-radius: variables.$border-lg;
+          border: 1px solid lightgray;
+          padding: 5px;
+
+          span {
+            font-family: variables.$font-grotesk;
+            font-size: 17px;
+          }
+
+          button {
+            width: 35px;
+            font-size: 20px;
+            border-radius: variables.$border-lg;
+
+            @extend .cart-default-btn;
+          }
+        }
+      }
+    }
+  }
+
+  &__footer {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: space-between;
+
+    h3,
+    h4 {
+      margin: 0;
+    }
+
+    h4 {
+      font-size: 25px;
+      font-family: variables.$font-grotesk;
+    }
+  }
+}
