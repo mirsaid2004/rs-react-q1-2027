@@ -10,7 +10,7 @@ import { memo } from 'react';
 function Cart() {
   const products = useCartStore((store) => store.products);
 
-  if (!products) return;
+  if (!products?.length) return null;
 
   const overallPrice = formatCents(
     products.reduce((acc, elem) => toCents(elem.overallPrice) + acc, 0),
