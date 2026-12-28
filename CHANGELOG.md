@@ -149,3 +149,27 @@
 - **Decision & justification:** Sum in dollars and use `formatPrice`; no reason given.
 - **Concepts explained:** None new.
 - **TODO:** Unit and E2E tests; 4 lint warnings; deploy.
+
+## 2026-12-29 — First store tests (written by the student)
+
+- **Did:** The student added three cart store tests and a Zustand mock. The store tests pass (3 of 3); `App.test.tsx` fails because the mock file is in `src/__mocks__` instead of the project root, so `zustand` is auto-mocked.
+- **Options considered:** `__mocks__/zustand.ts` reset vs `setState` in `beforeEach`.
+- **Decision & justification:** Unresolved (not student's call) — both are currently in the files; asked which to keep.
+- **Concepts explained:** How `vi.mock` finds a `__mocks__` file; `vi.unmock`.
+- **TODO:** Move or remove the mock; place the store test next to the store.
+
+## 2026-12-29 — Product and About page tests (written by the student)
+
+- **Did:** The student moved the Zustand mock to the root, moved the store test next to the store, and added About and Products tests. All six Products tests fail: `vi.mock` points to `@/pages/useProducts`, not the file the test imports.
+- **Options considered:** None new.
+- **Decision & justification:** Unresolved (not student's call) — bug report.
+- **Concepts explained:** `vi.mock` must name the same module as the import.
+- **TODO:** Fix the mock path; review what the Products test mocks.
+
+## 2026-12-29 — Unit tests reach the coverage bar (written by the student)
+
+- **Did:** The student added Cart, Header, price and `useProducts` tests and fixed the Products mock path. 28 of 28 tests pass; statements 80.08%, branches 68.75%, functions 86.02%, lines 81.28%. Type check and format pass.
+- **Options considered:** Mocking the store vs using the real store in component tests; `__mocks__/zustand.ts` vs manual reset.
+- **Decision & justification:** Component tests mock the store and theme hook; no reason given.
+- **Concepts explained:** Coverage margin; testing behavior vs calls.
+- **TODO:** Theme context tests; 38 lint warning lines; unused `vi.unmock` or mock file; Playwright tests; deploy.
