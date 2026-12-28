@@ -117,3 +117,19 @@
 - **Decision & justification:** Unresolved (not student's call) — verification only.
 - **Concepts explained:** None new.
 - **TODO:** Store, component, theme and E2E tests; deploy.
+
+## 2026-12-29 — Cart item count shows total quantity (written by the student)
+
+- **Did:** The student changed the cart badge to show the total quantity. Type check, the existing test and the format check pass.
+- **Options considered:** Counting different products vs total units.
+- **Decision & justification:** Count total quantity; no reason given.
+- **Concepts explained:** None new.
+- **TODO:** Store, component, theme and E2E tests; lint warnings; deploy.
+
+## 2026-12-29 — Review: cart total is wrong
+
+- **Did:** Found by reading `Cart.tsx`: the total is summed in cents and then passed to `formatPrice`, which expects dollars. No code changed by the assistant.
+- **Options considered:** None.
+- **Decision & justification:** Unresolved (not student's call) — bug report, no decision yet.
+- **Concepts explained:** Keeping track of units (cents vs dollars).
+- **TODO:** Fix the cart total; add a store or cart test that would catch it.
