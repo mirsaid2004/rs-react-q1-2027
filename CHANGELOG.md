@@ -133,3 +133,19 @@
 - **Decision & justification:** Unresolved (not student's call) — bug report, no decision yet.
 - **Concepts explained:** Keeping track of units (cents vs dollars).
 - **TODO:** Fix the cart total; add a store or cart test that would catch it.
+
+## 2026-12-29 — Cart total fix reviewed (student's attempt)
+
+- **Did:** The student edited the total in `Cart.tsx`. Review: the price accumulator now adds the quantity accumulator, and the cents sum is still passed to `formatPrice`. Type check and the existing test pass.
+- **Options considered:** None.
+- **Decision & justification:** Unresolved (not student's call) — bug fix still open.
+- **Concepts explained:** Tracing `reduce` by hand; why a passing type check does not prove the maths.
+- **TODO:** Fix the cart total; add a test with two different products.
+
+## 2026-12-29 — Cart total fixed (written by the student)
+
+- **Did:** The student fixed both total bugs: the sum adds prices to prices, in dollars, before `formatPrice`. Verified in the built app: three products, 4 units, total $244.23, matching the line totals. Type check, the existing test, format and build pass.
+- **Options considered:** Summing in cents and using `formatCents` vs summing dollars and using `formatPrice`.
+- **Decision & justification:** Sum in dollars and use `formatPrice`; no reason given.
+- **Concepts explained:** None new.
+- **TODO:** Unit and E2E tests; 4 lint warnings; deploy.

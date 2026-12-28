@@ -3,7 +3,7 @@ import Card from './Card';
 import Image from './Image';
 import Button from './Button';
 import { CloseIcon } from '@/assets/icons';
-import { formatPrice, toCents } from '@/helper/price';
+import { formatPrice } from '@/helper/price';
 import { useCartStore, type CartState } from '@/store/cart';
 import { memo } from 'react';
 
@@ -15,7 +15,7 @@ function Cart() {
   const { overallPrice, overallQuantity } = products.reduce(
     (acc, elem) => ({
       overallQuantity: elem.count + acc.overallQuantity,
-      overallPrice: toCents(elem.overallPrice) + acc.overallPrice,
+      overallPrice: elem.overallPrice + acc.overallPrice,
     }),
     { overallPrice: 0, overallQuantity: 0 },
   );
