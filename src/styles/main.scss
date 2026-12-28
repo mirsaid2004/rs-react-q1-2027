@@ -34,6 +34,14 @@ body {
   font-family: variables.$font-base;
 }
 
+[data-theme='dark'] {
+  body {
+    background-color: variables.$surface-primary-dark;
+    color: variables.$text-primary-dark;
+    font-family: variables.$font-base;
+  }
+}
+
 main {
   padding-inline: 10px;
 }
@@ -47,7 +55,7 @@ main {
   grid-template-columns: 1fr;
 
   &:has(.cart) {
-    grid-template-columns: 3fr 2fr;
+    grid-template-columns: 4fr 2fr;
   }
 }
 

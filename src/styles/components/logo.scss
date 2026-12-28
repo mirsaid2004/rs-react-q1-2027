@@ -38,3 +38,10 @@
     }
   }
 }
+
+[data-theme='dark'] {
+  .logo--symbol {
+    color: variables.$text-black-dark;
+    background-color: variables.$primary-dark;
+  }
+}

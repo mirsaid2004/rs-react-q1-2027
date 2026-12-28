@@ -13,5 +13,42 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+
+    &__theme-toggle {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 0px 5px rgba(0, 128, 0, 0.583);
+        background-color: color-mix(in oklab, variables.$secondary, white 20%) !important;
+      }
+
+      &__icon {
+        font-size: 20px;
+        font-weight: 500;
+      }
+
+      span {
+        text-transform: capitalize;
+      }
+    }
+  }
+}
+
+[data-theme='dark'] {
+  .header__content__theme-toggle {
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0px 0px 5px rgba(0, 128, 0, 0.583);
+      background-color: color-mix(
+        in oklab,
+        variables.$surface-secondary-dark,
+        white 20%
+      ) !important;
+    }
   }
 }

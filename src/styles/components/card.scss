@@ -28,3 +28,11 @@
     padding: 24px;
   }
 }
+
+[data-theme='dark'] {
+  .card {
+    &[data-bg-color='primary'] {
+      background-color: variables.$surface-secondary-dark;
+    }
+  }
+}

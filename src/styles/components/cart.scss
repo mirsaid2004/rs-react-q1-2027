@@ -7,10 +7,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
+  width: 40px;
   aspect-ratio: 1/1;
   font-size: 20px;
   font-weight: 500;
+  padding: 10px !important;
   border-radius: variables.$border-full;
   transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
 
@@ -22,6 +23,8 @@
 }
 
 .cart {
+  position: sticky;
+  top: 10px;
   margin-top: 25px;
   height: fit-content;
 
@@ -64,7 +67,7 @@
           align-self: flex-start;
           object-fit: cover;
           object-position: top;
-          width: 80px;
+          width: 70px;
           aspect-ratio: 1/1;
           border-radius: variables.$border-lg;
         }
@@ -120,6 +123,7 @@
 
           button {
             width: 35px;
+            padding: 5px 10px !important;
             font-size: 20px;
             border-radius: variables.$border-lg;
 
@@ -145,6 +149,38 @@
     h4 {
       font-size: 25px;
       font-family: variables.$font-grotesk;
+    }
+  }
+}
+
+[data-theme='dark'] {
+  .cart__items__item {
+    &--upper {
+      span {
+        color: variables.$text-secondary-dark;
+      }
+      button {
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 0px 0px 5px rgba(0, 128, 0, 0.583);
+          background-color: color-mix(
+            in oklab,
+            variables.$surface-secondary-dark,
+            white 20%
+          ) !important;
+        }
+      }
+    }
+    &--bottom__counter button {
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 0px 5px rgba(0, 128, 0, 0.583);
+        background-color: color-mix(
+          in oklab,
+          variables.$surface-secondary-dark,
+          white 20%
+        ) !important;
+      }
     }
   }
 }

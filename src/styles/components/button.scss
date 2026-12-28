@@ -33,3 +33,17 @@
     font-size: 16px;
   }
 }
+
+[data-theme='dark'] {
+  .button {
+    &[data-type='primary'] {
+      background-color: variables.$primary-dark;
+      color: white;
+    }
+
+    &[data-type='secondary'] {
+      background-color: variables.$surface-default-dark;
+      color: variables.$text-secondary-dark;
+    }
+  }
+}

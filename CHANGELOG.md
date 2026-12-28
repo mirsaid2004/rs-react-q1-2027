@@ -15,3 +15,11 @@
 - **Decision & justification:** Deferred by student — revisit after the UI part, before any cart logic.
 - **Concepts explained:** None new.
 - **TODO:** Choose the state library and the view switching method.
+
+## 2026-12-28 — Light/dark theme (written by the student)
+
+- **Did:** The student implemented a `ThemeProvider` (React Context), a `useThemeContext` hook and a header toggle. Theme starts as `system` unless light/dark is stored, is set as `data-theme` on `<html>` in a `useEffect`, and is saved to `localStorage`. Colors stay in Sass variables.
+- **Options considered:** Context is what `docs/TASK.md` requires for the theme. For colors: Sass variables with `[data-theme]` overrides vs CSS custom properties.
+- **Decision & justification:** Chose React Context, following the system preference and saving to `localStorage`. Own-words reason not given yet — asked. The same applies to using React Router.
+- **Concepts explained:** Sass variable scope; build-time Sass variables vs CSS custom properties; router context in tests.
+- **TODO:** System preference is not detected yet; the resolved theme overwrites `system` in storage; `App.test.tsx` fails (no `ThemeProvider` or router); theme tests not written; rationale for Context vs store (Feature 6).

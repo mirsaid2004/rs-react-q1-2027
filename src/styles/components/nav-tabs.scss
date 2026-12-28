@@ -38,3 +38,33 @@
     }
   }
 }
+
+[data-theme='dark'] {
+  .nav-tabs-component {
+    background-color: variables.$surface-default-dark;
+    &__tab {
+      background-color: variables.$surface-default-dark;
+      color: variables.$text-secondary-dark;
+
+      &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0px 0px 5px rgba(0, 128, 0, 0.583);
+        background-color: color-mix(
+          in oklab,
+          variables.$surface-secondary-dark,
+          white 20%
+        ) !important;
+      }
+      &--active {
+        background-color: variables.$primary-dark;
+        color: variables.$text-black-dark;
+
+        &:hover {
+          transform: translateY(-3px);
+          box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+          background-color: color-mix(in oklab, variables.$primary-dark, white 20%) !important;
+        }
+      }
+    }
+  }
+}

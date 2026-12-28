@@ -31,17 +31,6 @@
       margin: 0;
       color: variables.$text-secondary;
     }
-
-    &--submit {
-      cursor: pointer;
-      transition: all 1s cubic-bezier(0.075, 0.82, 0.165, 1);
-
-      &:enabled:hover {
-        transform: translateY(-3px);
-        box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
-        background-color: color-mix(in oklab, variables.$primary, white 20%) !important;
-      }
-    }
   }
 
   // &__content {
@@ -86,7 +75,6 @@
           h3 {
             margin: 0;
             font-size: 18px;
-            color: variables.$text-primary;
             overflow: hidden;
             display: -webkit-box;
             -webkit-box-orient: vertical;
@@ -180,6 +168,32 @@
         max-width: 600px;
         font-size: 14px;
         text-align: center;
+      }
+    }
+  }
+}
+
+[data-theme='dark'] {
+  .products__header span {
+    color: variables.$text-secondary-dark;
+  }
+
+  .products__list--success__card__details__action {
+    background-color: variables.$primary-dark !important;
+    color: variables.$text-black-dark !important;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+      background-color: color-mix(in oklab, variables.$primary-dark, white 20%) !important;
+    }
+
+    &--active {
+      &:hover {
+        transform: translateY(-3px);
+        color: variables.$text-black-dark !important;
+        box-shadow: 2px 2px 5px rgba(0, 128, 0, 0.583);
+        background-color: color-mix(in oklab, variables.$primary-dark, white 20%) !important;
       }
     }
   }

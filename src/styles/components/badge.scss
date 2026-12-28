@@ -24,3 +24,21 @@
     color: #3f493f;
   }
 }
+
+[data-theme='dark'] {
+  .badge {
+    &[data-status='error'] {
+      background-color: variables.$surface-error;
+      color: darkred;
+      font-family: variables.$font-base;
+    }
+    &[data-status='primary'] {
+      background-color: variables.$secondary-dark;
+      color: variables.$text-secondary-dark;
+    }
+    &[data-status='secondary'] {
+      background-color: #dae6d7;
+      color: #3f493f;
+    }
+  }
+}
