@@ -189,3 +189,11 @@
 - **Decision & justification:** Stub with `page.route`; no reason given.
 - **Concepts explained:** None new.
 - **TODO:** Theme context tests; lint warnings; theme effect cleanup; deploy.
+
+## 2026-12-29 — PR review (pull request 3)
+
+- **Did:** Reviewed the PR, its CI and the deployed app at the student's request. CI `e2e` passes; CI `check` fails, and locally statements are at 79.22%. On the live site, `/about` and unknown URLs return a host 404 when loaded directly. No app code changed.
+- **Options considered:** None.
+- **Decision & justification:** Unresolved (not student's call) — review only. Own-words reasons for React Router, the store shape and `persist` are still owed.
+- **Concepts explained:** Coverage thresholds; single-page app fallback on a static host.
+- **TODO:** Coverage and theme tests; SPA fallback; leftover text and files; lint warnings; PR description (score and item-count line).
