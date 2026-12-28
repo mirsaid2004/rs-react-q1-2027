@@ -31,3 +31,11 @@
 - **Decision & justification:** Used `MemoryRouter` and a stub in the test file. Own-words reason not given.
 - **Concepts explained:** jsdom lacks `matchMedia`; stubbing globals; components need their providers in tests.
 - **TODO:** System preference detection and `system` being overwritten in storage are still open; theme tests not written.
+
+## 2026-12-28 — Media query typo fixed (by the assistant, on request)
+
+- **Did:** Corrected `prefers-color-schema` to `prefers-color-scheme` in `theme-context.tsx`. The student asked for this and the saving fix; the saving behaviour was left unchanged until the student chooses how it should work.
+- **Options considered:** When to save the theme: only on a user's choice (in `changeTheme`) vs in the effect, skipping or storing `system`. Criteria: what a reload should return, and whether OS changes are still followed.
+- **Decision & justification:** Deferred by student — asked when the theme should be saved; no answer yet.
+- **Concepts explained:** Applying a theme vs saving the user's preference.
+- **TODO:** `system` is still overwritten in `localStorage`.
